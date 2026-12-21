@@ -1,0 +1,1650 @@
+{
+  "versao": "2.0",
+  "atualizado_em": "2026-11-10",
+  "aviso": "Informações de caráter educativo. Regras de pesca (defeso, tamanho mínimo, cotas) mudam com frequência: confirme sempre na portaria vigente do IPAAM/SEMA-AM e do IBAMA antes de pescar.",
+  "fontes_gerais": [
+    "SANTOS, G. M.; FERREIRA, E. J. G.; ZUANON, J. A. S. Peixes comerciais de Manaus. 2. ed. Manaus: INPA, 2009.",
+    "FROESE, R.; PAULY, D. (eds.). FishBase. www.fishbase.se",
+    "IDAM. Idam orienta pescadores sobre início do período de defeso de dez espécies de peixes (07/10/2024). https://www.idam.am.gov.br/idam-orienta-pescadores-sobre-inicio-do-periodo-de-defeso-de-dez-peixes/",
+    "MMA. Portaria GM/MMA nº 1.667, de 27/04/2026 — Lista Nacional Oficial de Espécies da Fauna Ameaçadas de Extinção."
+  ],
+  "especies": [
+    {
+      "id": "tambaqui",
+      "nome_popular": "Tambaqui",
+      "outros_nomes": [
+        "Ruelo (jovem)",
+        "Bocó"
+      ],
+      "nome_cientifico": "Colossoma macropomum",
+      "taxons_inaturalist": [
+        "Colossoma macropomum"
+      ],
+      "nivel_identificacao": "espécie",
+      "familia": "Serrasalmidae",
+      "ordem": "Characiformes",
+      "tamanho": "Pode passar de 1 m de comprimento e 30 kg; no comércio é comum entre 2 e 10 kg.",
+      "alimentacao": "Onívoro. Na cheia entra na floresta alagada e come frutos e sementes; na seca, zooplâncton e pequenos invertebrados.",
+      "habitat": "Rios de água branca, lagos de várzea e florestas alagadas (igapó e várzea) da bacia amazônica.",
+      "caracteristicas": [
+        "Corpo alto, em forma de losango, comprimido lateralmente",
+        "Dorso escuro (cinza-esverdeado a preto) e ventre amarelado a escuro",
+        "Dentes molariformes, adaptados para quebrar sementes",
+        "Nadadeira adiposa com raios (característica do gênero)",
+        "Rastros branquiais longos e numerosos"
+      ],
+      "curiosidades": "É um importante dispersor de sementes da floresta alagada. É o peixe nativo mais criado em piscicultura no Brasil.",
+      "importancia": "Um dos peixes mais consumidos no Amazonas (assado na brasa, costela de tambaqui, caldeirada).",
+      "conservacao": {
+        "status": "Vulnerável (VU) — lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": {
+          "inicio": "10-01",
+          "fim": "03-31"
+        },
+        "tamanho_minimo_cm": 55,
+        "observacao": "Defeso estadual de 1º de outubro a 31 de março. Tamanho mínimo de 55 cm (Portaria IBAMA nº 8/1996).",
+        "fonte": "IDAM (2024); Portaria IBAMA nº 8/1996"
+      },
+      "confundivel_com": [
+        "pirapitinga",
+        "pacu"
+      ],
+      "dica_diferenciacao": "A pirapitinga é mais prateada, tem o peito alaranjado/avermelhado (sobretudo jovens) e a nadadeira adiposa sem raios; o tambaqui é mais escuro e tem a adiposa com raios.",
+      "descricao": "Peixe de escamas de grande porte, símbolo da mesa amazonense. Vive associado às florestas alagadas, onde se alimenta de frutos e sementes durante a cheia, e é a principal espécie nativa da piscicultura brasileira.",
+      "distribuicao": "Bacias do Amazonas e do Orinoco (Brasil, Peru, Colômbia, Venezuela e Bolívia). Introduzido em outras regiões do Brasil pela piscicultura.",
+      "comportamento": "Adultos formam cardumes e fazem migrações entre os lagos de várzea e o canal do rio. Na cheia entram na floresta alagada; na seca concentram-se em lagos e no leito do rio, quando ficam mais vulneráveis à pesca.",
+      "reproducao": "Migra para desovar no canal de rios de água branca no início da cheia. Os ovos e larvas são levados pela correnteza até as várzeas, que funcionam como berçário. A maturidade ocorre por volta dos 4 a 5 anos.",
+      "culinaria": {
+        "sabor_textura": "Carne branca a levemente rosada, gordurosa e saborosa; a costela é considerada a parte mais nobre.",
+        "espinhas": "Poucas espinhas intermusculares no lombo; a costela tem ossos grandes e fáceis de retirar.",
+        "preparo": "Escamar, retirar vísceras e guelras. É comum dividir em 'banda' (metade aberta), costela e postas.",
+        "preparos_tipicos": [
+          "Costela assada na brasa",
+          "Banda assada",
+          "Caldeirada",
+          "Postas fritas",
+          "Tambaqui recheado com farofa"
+        ],
+        "receitas": [
+          {
+            "nome": "Costela de tambaqui assada na brasa",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "1 kg de costela de tambaqui",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "2 colheres (sopa) de óleo ou manteiga"
+            ],
+            "modo_preparo": [
+              "Tempere a costela com sal, limão, alho e pimenta e deixe descansar 20 minutos.",
+              "Coloque numa grelha untada sobre brasa média, com a parte da pele para baixo.",
+              "Asse por cerca de 15 minutos de cada lado, pincelando com óleo ou manteiga, até dourar.",
+              "Sirva com farinha d'água, vinagrete e baião de dois."
+            ],
+            "dica": "Brasa muito forte queima a gordura por fora antes de cozinhar por dentro."
+          },
+          {
+            "nome": "Caldeirada de tambaqui",
+            "rendimento": "6 porções",
+            "ingredientes": [
+              "1,5 kg de tambaqui em postas",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "2 tomates",
+              "2 cebolas",
+              "1 pimentão",
+              "4 batatas em rodelas",
+              "4 ovos cozidos",
+              "1 maço de cheiro-verde (cebolinha e coentro) picado",
+              "4 folhas de chicória (coentro-do-pará) picadas",
+              "1 litro de água"
+            ],
+            "modo_preparo": [
+              "Tempere as postas com sal, limão, alho e pimenta.",
+              "Numa panela grande, faça camadas de cebola, tomate, pimentão e batata; acomode as postas por cima.",
+              "Cubra com água, tampe e cozinhe em fogo médio por cerca de 25 minutos, sem mexer, para o peixe não desmanchar.",
+              "Acrescente os ovos cozidos, o cheiro-verde e a chicória nos minutos finais.",
+              "Com parte do caldo e farinha d'água faça um pirão e sirva junto."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pirarucu",
+      "nome_popular": "Pirarucu",
+      "outros_nomes": [
+        "Paiche (Peru)",
+        "Bacalhau da Amazônia"
+      ],
+      "nome_cientifico": "Arapaima gigas",
+      "taxons_inaturalist": [
+        "Arapaima gigas",
+        "Arapaima"
+      ],
+      "nivel_identificacao": "espécie",
+      "familia": "Arapaimidae",
+      "ordem": "Osteoglossiformes",
+      "tamanho": "Um dos maiores peixes de escamas de água doce do mundo: pode chegar a cerca de 3 m e mais de 200 kg.",
+      "alimentacao": "Carnívoro; alimenta-se principalmente de outros peixes.",
+      "habitat": "Lagos de várzea e áreas de águas calmas, com vegetação.",
+      "caracteristicas": [
+        "Corpo muito alongado e cilíndrico, com cabeça achatada",
+        "Escamas grandes, com bordas avermelhadas na parte posterior do corpo",
+        "Cauda arredondada e avermelhada",
+        "Nadadeiras dorsal e anal deslocadas para trás, perto da cauda"
+      ],
+      "curiosidades": "Tem respiração aérea obrigatória: sobe à superfície para respirar a cada 10–20 minutos, o que permite a contagem dos animais pelos manejadores. O nome vem do tupi: 'pira' (peixe) + 'urucum' (vermelho).",
+      "importancia": "Símbolo da Amazônia. O manejo comunitário (ex.: Mamirauá e acordos de pesca no Amazonas) recuperou populações e gera renda para comunidades ribeirinhas.",
+      "conservacao": {
+        "status": "Dados insuficientes (DD) — IUCN; listado no Apêndice II da CITES",
+        "fonte": "IUCN Red List; CITES"
+      },
+      "regras": {
+        "defeso": {
+          "inicio": "12-01",
+          "fim": "05-31"
+        },
+        "tamanho_minimo_cm": 150,
+        "observacao": "No Amazonas, a pesca e a comercialização só são permitidas a partir de áreas de manejo autorizadas, com cota e lacre. Tamanho mínimo de 1,50 m.",
+        "fonte": "IN IBAMA nº 34/2004; pescanaregra.com.br (Amazonas)"
+      },
+      "confundivel_com": [
+        "aruana"
+      ],
+      "dica_diferenciacao": "O aruanã também é alongado, mas é prateado, bem mais comprimido lateralmente e tem dois barbilhões no queixo.",
+      "descricao": "Um dos maiores peixes de escamas de água doce do mundo. Respira ar, vive em lagos de várzea e hoje é exemplo de recuperação pela pesca manejada por comunidades ribeirinhas.",
+      "distribuicao": "Bacia amazônica (Brasil, Peru, Colômbia e Guiana). Introduzido em outras bacias e países.",
+      "comportamento": "Precisa subir à superfície para respirar; o 'boiado' (subida para respirar) permite aos pescadores contar os animais, base da contagem usada no manejo. É predador de espreita em águas calmas.",
+      "reproducao": "Na seca/início da cheia o casal escava um ninho no fundo raso. O macho protege os filhotes, que nadam junto à sua cabeça; nessa época o macho fica com a cabeça e o dorso mais escuros.",
+      "culinaria": {
+        "sabor_textura": "Carne branca, firme e quase sem espinhas, em lascas; o pirarucu seco e salgado é chamado de 'bacalhau da Amazônia'.",
+        "espinhas": "Praticamente sem espinhas.",
+        "preparo": "Fresco: em mantas, postas ou filés. Seco/salgado: deixe de molho em água, trocando a água várias vezes, para dessalgar antes do preparo.",
+        "preparos_tipicos": [
+          "Pirarucu de casaca",
+          "Pirarucu frito",
+          "Pirarucu ao leite de coco",
+          "Bolinho de pirarucu"
+        ],
+        "receitas": [
+          {
+            "nome": "Pirarucu de casaca",
+            "rendimento": "6 porções",
+            "ingredientes": [
+              "800 g de pirarucu seco dessalgado",
+              "1 xícara de leite de coco",
+              "2 tomates",
+              "2 cebolas",
+              "1 pimentão",
+              "3 xícaras de farinha d'água ou farinha de mandioca",
+              "3 bananas pacovã fritas",
+              "50 g de manteiga",
+              "batata palha",
+              "azeitonas e ovos cozidos para decorar",
+              "1 maço de cheiro-verde (cebolinha e coentro) picado",
+              "4 folhas de chicória (coentro-do-pará) picadas"
+            ],
+            "modo_preparo": [
+              "Cozinhe o pirarucu dessalgado por 10 minutos, escorra e desfie.",
+              "Refogue cebola, tomate e pimentão, junte o pirarucu desfiado e o leite de coco e cozinhe até secar um pouco.",
+              "Prepare uma farofa úmida com a manteiga e a farinha.",
+              "Num refratário, monte camadas: farofa, pirarucu, banana frita, e repita.",
+              "Finalize com batata palha, ovos, azeitonas e cheiro-verde."
+            ],
+            "dica": "Compre apenas pirarucu com lacre de manejo legal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tucunare",
+      "nome_popular": "Tucunaré",
+      "outros_nomes": [
+        "Tucunaré-açu",
+        "Tucunaré-paca",
+        "Tucunaré-pitanga"
+      ],
+      "nome_cientifico": "Cichla spp.",
+      "taxons_inaturalist": [
+        "Cichla"
+      ],
+      "nivel_identificacao": "gênero",
+      "familia": "Cichlidae",
+      "ordem": "Cichliformes",
+      "tamanho": "Varia por espécie; o tucunaré-açu (Cichla temensis) pode passar de 80 cm.",
+      "alimentacao": "Predador; come peixes e camarões, caçando de dia.",
+      "habitat": "Lagos, remansos e rios de água preta e clara; prefere áreas com troncos e vegetação.",
+      "caracteristicas": [
+        "Mancha redonda escura com borda clara (ocelo) na base da nadadeira caudal",
+        "Boca grande e mandíbula proeminente",
+        "Faixas verticais escuras no corpo, cujo padrão varia entre as espécies",
+        "Coloração amarelada, esverdeada ou alaranjada"
+      ],
+      "curiosidades": "O casal constrói o ninho e cuida dos filhotes. É o principal peixe da pesca esportiva na Amazônia.",
+      "importancia": "Pesca esportiva (turismo) e consumo regional.",
+      "conservacao": {
+        "status": "Não ameaçado na lista nacional (gênero com várias espécies)",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": null,
+        "tamanho_minimo_cm": null,
+        "observacao": "A pesca esportiva do tucunaré no Amazonas tem regras próprias (legislação estadual). Verifique a norma vigente antes de pescar.",
+        "fonte": "pescanaregra.com.br (Amazonas)"
+      },
+      "confundivel_com": [
+        "acara_acu"
+      ],
+      "dica_diferenciacao": "O ocelo (falso olho) na cauda é a marca do tucunaré; o acará-açu também tem, mas é oval e alto.",
+      "descricao": "Ciclídeo predador, famoso na pesca esportiva. O gênero Cichla reúne várias espécies parecidas (açu, paca, pitanga, borboleta), todas com a mancha em forma de olho na cauda.",
+      "distribuicao": "Bacias do Amazonas, Orinoco e rios das Guianas. Introduzido em reservatórios de outras regiões do Brasil, onde virou espécie invasora.",
+      "comportamento": "Caça de dia, à vista, perseguindo peixes menores perto de troncos, pedras e vegetação. Prefere águas claras ou pretas e paradas.",
+      "reproducao": "O casal limpa uma área do fundo, desova e os dois cuidam de ovos e filhotes por semanas, atacando qualquer intruso.",
+      "culinaria": {
+        "sabor_textura": "Carne branca, macia e de sabor suave; muito valorizada.",
+        "espinhas": "Poucas espinhas; rende bons filés.",
+        "preparo": "Escamar (as escamas são pequenas e firmes), retirar vísceras; pode ser preparado inteiro, em postas ou filés.",
+        "preparos_tipicos": [
+          "Caldeirada de tucunaré",
+          "Tucunaré frito",
+          "Filé grelhado",
+          "Tucunaré assado inteiro"
+        ],
+        "receitas": [
+          {
+            "nome": "Caldeirada de tucunaré",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "1 tucunaré de cerca de 1,5 kg em postas",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "2 tomates",
+              "1 cebola",
+              "1 pimentão",
+              "3 batatas",
+              "200 ml de leite de coco (opcional)",
+              "1 maço de cheiro-verde (cebolinha e coentro) picado",
+              "4 folhas de chicória (coentro-do-pará) picadas"
+            ],
+            "modo_preparo": [
+              "Tempere as postas e deixe descansar 15 minutos.",
+              "Faça camadas de cebola, tomate, pimentão e batata na panela e coloque o peixe por cima.",
+              "Adicione água até quase cobrir e cozinhe tampado por 20 minutos.",
+              "Acrescente o leite de coco, o cheiro-verde e a chicória e cozinhe mais 5 minutos.",
+              "Sirva com arroz branco e pirão feito com o caldo."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "jaraqui",
+      "nome_popular": "Jaraqui",
+      "outros_nomes": [
+        "Jaraqui-escama-grossa",
+        "Jaraqui-escama-fina"
+      ],
+      "nome_cientifico": "Semaprochilodus spp. (S. insignis e S. taeniurus)",
+      "taxons_inaturalist": [
+        "Semaprochilodus insignis",
+        "Semaprochilodus taeniurus",
+        "Semaprochilodus"
+      ],
+      "nivel_identificacao": "gênero",
+      "familia": "Prochilodontidae",
+      "ordem": "Characiformes",
+      "tamanho": "Geralmente entre 20 e 35 cm.",
+      "alimentacao": "Detritívoro: raspa o lodo e o perifíton de troncos e do fundo.",
+      "habitat": "Rios de água preta e branca; forma grandes cardumes migratórios.",
+      "caracteristicas": [
+        "Corpo prateado e fusiforme",
+        "Nadadeiras caudal e anal com listras pretas e amarelas bem marcadas",
+        "Boca pequena, com lábios carnosos e dentes diminutos (raspador)"
+      ],
+      "curiosidades": "Na região de Manaus diz-se: 'quem come jaraqui não sai mais daqui'. Faz migrações em cardumes entre rios de água preta e branca.",
+      "importancia": "Peixe popular e barato, base da alimentação de muitas famílias amazonenses (frito ou assado).",
+      "conservacao": {
+        "status": "Não ameaçado na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": null,
+        "tamanho_minimo_cm": 20,
+        "observacao": "Tamanho mínimo de 20 cm segundo a compilação consultada. Não consta na lista de defeso estadual do IDAM de 2024; verifique a portaria vigente.",
+        "fonte": "pescanaregra.com.br (Amazonas); IDAM (2024)"
+      },
+      "confundivel_com": [
+        "curimata",
+        "matrinxa"
+      ],
+      "dica_diferenciacao": "As listras pretas e amarelas na cauda do jaraqui não aparecem no matrinxã.",
+      "descricao": "Peixe pequeno e barato, presença diária na mesa do amazonense. Vive em grandes cardumes que migram entre rios de água preta e branca.",
+      "distribuicao": "Bacia amazônica, especialmente no Amazonas, Negro e afluentes.",
+      "comportamento": "Raspa lodo e algas de troncos e pedras. Faz migrações em grandes cardumes, que os pescadores acompanham com redes.",
+      "reproducao": "Desova na época da enchente, na confluência de rios de água preta com água branca; os ovos e larvas seguem para as várzeas.",
+      "culinaria": {
+        "sabor_textura": "Carne saborosa, levemente gordurosa.",
+        "espinhas": "Tem muitas espinhas finas em forma de Y. Por isso é 'ticado': fazem-se cortes transversais bem próximos para quebrar as espinhas antes de fritar.",
+        "preparo": "Escamar, limpar e ticar (cortes a cada 0,5 cm dos dois lados, sem separar o peixe).",
+        "preparos_tipicos": [
+          "Jaraqui frito ticado",
+          "Jaraqui assado na brasa",
+          "Caldeirada de jaraqui"
+        ],
+        "receitas": [
+          {
+            "nome": "Jaraqui frito ticado",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "8 jaraquis limpos",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "farinha de trigo ou de milho para empanar",
+              "óleo para fritar"
+            ],
+            "modo_preparo": [
+              "Faça cortes transversais bem próximos (ticar) nos dois lados de cada peixe.",
+              "Tempere com sal, limão, alho e pimenta, esfregando bem dentro dos cortes.",
+              "Passe na farinha e frite em óleo bem quente até ficar dourado e crocante.",
+              "Escorra em papel e sirva com farinha d'água, baião de dois e vinagrete."
+            ],
+            "dica": "Com o ticado bem fino, as espinhas ficam crocantes e podem ser comidas."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pacu",
+      "nome_popular": "Pacu",
+      "outros_nomes": [
+        "Pacu-comum",
+        "Pacu-manteiga"
+      ],
+      "nome_cientifico": "Mylossoma spp.",
+      "taxons_inaturalist": [
+        "Mylossoma"
+      ],
+      "nivel_identificacao": "gênero",
+      "familia": "Serrasalmidae",
+      "ordem": "Characiformes",
+      "tamanho": "Geralmente entre 15 e 25 cm.",
+      "alimentacao": "Onívoro: frutos, sementes, folhas e pequenos invertebrados.",
+      "habitat": "Lagos de várzea, igapós e calhas dos rios; forma cardumes.",
+      "caracteristicas": [
+        "Corpo arredondado (discoide), alto e muito comprimido",
+        "Coloração prateada, às vezes com tons alaranjados no ventre e nadadeiras",
+        "Ventre com serrilha de espinhos (quilha)",
+        "Dentes incisiformes e molariformes"
+      ],
+      "curiosidades": "É parente próximo das piranhas e do tambaqui, mas tem dieta principalmente vegetal.",
+      "importancia": "Muito pescado e consumido na região, inclusive em Parintins.",
+      "conservacao": {
+        "status": "Não ameaçado na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": {
+          "inicio": "11-15",
+          "fim": "03-15"
+        },
+        "tamanho_minimo_cm": null,
+        "observacao": "Defeso estadual de 15 de novembro a 15 de março.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [
+        "piranha_caju",
+        "tambaqui"
+      ],
+      "dica_diferenciacao": "A piranha tem a mandíbula inferior saliente e dentes triangulares cortantes; o pacu tem boca pequena e dentes de 'triturar'.",
+      "descricao": "Peixe prateado de corpo redondo, parente das piranhas, mas que se alimenta principalmente de frutos e sementes.",
+      "distribuicao": "Bacias do Amazonas e do Orinoco.",
+      "comportamento": "Forma cardumes nas várzeas e igapós, onde come frutos que caem na água. Migra entre lagos e rios conforme o nível das águas.",
+      "reproducao": "Desova no canal dos rios no início da cheia; os filhotes crescem nas áreas alagadas.",
+      "culinaria": {
+        "sabor_textura": "Carne gordurosa e saborosa.",
+        "espinhas": "Tem espinhas; ticar antes de fritar ajuda.",
+        "preparo": "Escamar, limpar e, para fritar, ticar.",
+        "preparos_tipicos": [
+          "Pacu assado na brasa",
+          "Pacu frito",
+          "Pacu recheado com farofa"
+        ],
+        "receitas": [
+          {
+            "nome": "Pacu recheado assado",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "2 pacus médios limpos",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "1 xícara de farinha de mandioca",
+              "1 cebola picada",
+              "1 tomate picado",
+              "2 colheres (sopa) de manteiga",
+              "1 maço de cheiro-verde (cebolinha e coentro) picado",
+              "4 folhas de chicória (coentro-do-pará) picadas"
+            ],
+            "modo_preparo": [
+              "Tempere os peixes por dentro e por fora.",
+              "Refogue a cebola e o tomate na manteiga, junte a farinha e o cheiro-verde e faça uma farofa úmida.",
+              "Recheie os peixes com a farofa e feche com palitos.",
+              "Embrulhe em papel-alumínio (ou folha de bananeira) e asse na brasa ou no forno a 200 °C por cerca de 35 minutos."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "matrinxa",
+      "nome_popular": "Matrinxã",
+      "outros_nomes": [
+        "Jatuarana",
+        "Matrinchã"
+      ],
+      "nome_cientifico": "Brycon amazonicus",
+      "taxons_inaturalist": [
+        "Brycon amazonicus",
+        "Brycon"
+      ],
+      "nivel_identificacao": "espécie",
+      "familia": "Bryconidae",
+      "ordem": "Characiformes",
+      "tamanho": "Geralmente entre 30 e 50 cm; pode passar de 3 kg.",
+      "alimentacao": "Onívoro: frutos, sementes, insetos e pequenos peixes.",
+      "habitat": "Rios de água branca e preta; entra na floresta alagada na cheia. É migrador.",
+      "caracteristicas": [
+        "Corpo alongado e fusiforme, prateado",
+        "Mancha escura arredondada atrás do opérculo (mancha umeral)",
+        "Nadadeira caudal escura e bifurcada",
+        "Escamas pequenas e brilhantes"
+      ],
+      "curiosidades": "É muito apreciado na pesca esportiva por ser rápido e saltar quando fisgado. Também é criado em piscicultura.",
+      "importancia": "Peixe de alto valor comercial no Amazonas.",
+      "conservacao": {
+        "status": "Brycon amazonicus não consta como ameaçado; outro matrinxã, Brycon gouldingi (bacia Araguaia-Tocantins), entrou como Vulnerável (VU)",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": {
+          "inicio": "11-15",
+          "fim": "03-15"
+        },
+        "tamanho_minimo_cm": null,
+        "observacao": "Defeso estadual de 15 de novembro a 15 de março.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [
+        "jaraqui"
+      ],
+      "dica_diferenciacao": "O matrinxã tem a mancha escura atrás da cabeça e não tem as listras pretas e amarelas na cauda, típicas do jaraqui.",
+      "descricao": "Peixe prateado, ágil e de alto valor comercial, famoso pela briga na pesca esportiva e pela carne saborosa.",
+      "distribuicao": "Bacia amazônica.",
+      "comportamento": "Nada em cardumes e faz migrações rio acima. Na cheia entra na floresta alagada para comer frutos, sementes e insetos.",
+      "reproducao": "Migração reprodutiva rio acima no início da enchente, com desova no canal do rio.",
+      "culinaria": {
+        "sabor_textura": "Carne saborosa e gordurosa, muito apreciada assada.",
+        "espinhas": "Tem espinhas em Y; ticar para fritar ou assar.",
+        "preparo": "Escamar, limpar e ticar.",
+        "preparos_tipicos": [
+          "Matrinxã assada na brasa",
+          "Matrinxã na folha de bananeira",
+          "Matrinxã frita"
+        ],
+        "receitas": [
+          {
+            "nome": "Matrinxã assada na folha de bananeira",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "2 matrinxãs médias limpas e ticadas",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "1 tomate",
+              "1 cebola",
+              "folhas de bananeira",
+              "1 maço de cheiro-verde (cebolinha e coentro) picado",
+              "4 folhas de chicória (coentro-do-pará) picadas"
+            ],
+            "modo_preparo": [
+              "Tempere os peixes, esfregando bem nos cortes.",
+              "Passe as folhas de bananeira rapidamente no fogo para ficarem maleáveis.",
+              "Coloque cada peixe sobre as folhas, cubra com rodelas de tomate, cebola e cheiro-verde e embrulhe.",
+              "Asse na brasa ou no forno a 200 °C por 30 a 40 minutos."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pirapitinga",
+      "nome_popular": "Pirapitinga",
+      "outros_nomes": [
+        "Pirapitinga-vermelha",
+        "Pacu-vermelho"
+      ],
+      "nome_cientifico": "Piaractus brachypomus",
+      "taxons_inaturalist": [
+        "Piaractus brachypomus"
+      ],
+      "nivel_identificacao": "espécie",
+      "familia": "Serrasalmidae",
+      "ordem": "Characiformes",
+      "tamanho": "Pode chegar a cerca de 85 cm e mais de 20 kg.",
+      "alimentacao": "Onívoro, com muitos frutos e sementes da floresta alagada.",
+      "habitat": "Rios de água branca, lagos de várzea e florestas alagadas.",
+      "caracteristicas": [
+        "Corpo alto e arredondado, prateado",
+        "Peito e parte inferior alaranjados a avermelhados, principalmente nos jovens",
+        "Nadadeira adiposa sem raios",
+        "Rastros branquiais curtos (diferente do tambaqui)"
+      ],
+      "curiosidades": "Os jovens têm coloração avermelhada e são confundidos com piranhas, o que pode protegê-los de predadores.",
+      "importancia": "Pesca comercial e piscicultura; muitas vezes vendida junto ou confundida com o tambaqui.",
+      "conservacao": {
+        "status": "Não ameaçado na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": {
+          "inicio": "11-15",
+          "fim": "03-15"
+        },
+        "tamanho_minimo_cm": null,
+        "observacao": "Defeso estadual de 15 de novembro a 15 de março.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [
+        "tambaqui",
+        "piranha_caju"
+      ],
+      "dica_diferenciacao": "Comparada ao tambaqui: corpo mais prateado, peito avermelhado e adiposa sem raios.",
+      "descricao": "Parente próximo do tambaqui, com corpo mais prateado e peito avermelhado. Muitas vezes é vendida como se fosse tambaqui.",
+      "distribuicao": "Bacias do Amazonas e do Orinoco; criada em piscicultura e introduzida em outras regiões.",
+      "comportamento": "Como o tambaqui, entra na floresta alagada na cheia para comer frutos e sementes.",
+      "reproducao": "Migra para desovar no canal dos rios no início da cheia.",
+      "culinaria": {
+        "sabor_textura": "Carne parecida com a do tambaqui, saborosa e com gordura.",
+        "espinhas": "Poucas espinhas no lombo; costela com ossos grandes.",
+        "preparo": "Escamar e dividir em banda, costela ou postas.",
+        "preparos_tipicos": [
+          "Costela assada",
+          "Postas fritas",
+          "Caldeirada"
+        ],
+        "receitas": [
+          {
+            "nome": "Postas de pirapitinga fritas",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "1 kg de pirapitinga em postas",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "farinha de trigo para empanar",
+              "óleo para fritar"
+            ],
+            "modo_preparo": [
+              "Tempere as postas e deixe descansar 20 minutos.",
+              "Passe na farinha de trigo e frite em óleo quente até dourar dos dois lados.",
+              "Sirva com arroz, feijão, farinha d'água e vinagrete."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "piranha_caju",
+      "nome_popular": "Piranha-caju",
+      "outros_nomes": [
+        "Piranha-vermelha",
+        "Piranha-de-barriga-vermelha"
+      ],
+      "nome_cientifico": "Pygocentrus nattereri",
+      "taxons_inaturalist": [
+        "Pygocentrus nattereri"
+      ],
+      "nivel_identificacao": "espécie",
+      "familia": "Serrasalmidae",
+      "ordem": "Characiformes",
+      "tamanho": "Geralmente entre 20 e 30 cm.",
+      "alimentacao": "Carnívora e oportunista: peixes, pedaços de nadadeiras, invertebrados e carcaças.",
+      "habitat": "Lagos de várzea e margens de rios; vive em cardumes.",
+      "caracteristicas": [
+        "Corpo alto e comprimido, cinza-prateado com pontinhos brilhantes",
+        "Ventre e garganta avermelhados",
+        "Mandíbula inferior saliente com dentes triangulares e cortantes",
+        "Ventre serrilhado"
+      ],
+      "curiosidades": "Apesar da fama, ataques graves a pessoas são raros. Os cardumes servem mais de proteção contra predadores do que para caçar juntos.",
+      "importancia": "Consumida em caldos ('caldo de piranha') e importante para o equilíbrio dos lagos.",
+      "conservacao": {
+        "status": "Não ameaçada na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": null,
+        "tamanho_minimo_cm": null,
+        "observacao": "Não consta na lista de defeso estadual do IDAM de 2024.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [
+        "pirapitinga",
+        "pacu"
+      ],
+      "dica_diferenciacao": "Repare nos dentes: triangulares e afiados na piranha, de 'triturar' no pacu e na pirapitinga.",
+      "descricao": "A piranha mais conhecida da Amazônia, de ventre vermelho e dentes cortantes. Vive em cardumes e é importante para o equilíbrio dos lagos.",
+      "distribuicao": "Bacias do Amazonas, Paraná-Paraguai e rios costeiros do nordeste do Brasil.",
+      "comportamento": "Vive em cardumes, que protegem os indivíduos de predadores como botos e aves. Alimenta-se de peixes, pedaços de nadadeiras e carcaças.",
+      "reproducao": "Desova entre a vegetação aquática; os pais guardam os ovos.",
+      "culinaria": {
+        "sabor_textura": "Carne saborosa; o caldo é tradicional e considerado revigorante na cultura popular.",
+        "espinhas": "Muitas espinhas; por isso é mais usada em caldos.",
+        "preparo": "Cuidado com os dentes ao limpar. Escamar, limpar e cortar em pedaços.",
+        "preparos_tipicos": [
+          "Caldo de piranha",
+          "Piranha frita"
+        ],
+        "receitas": [
+          {
+            "nome": "Caldo de piranha",
+            "rendimento": "6 porções",
+            "ingredientes": [
+              "1,5 kg de piranhas limpas",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "2 tomates",
+              "1 cebola",
+              "1 pimentão",
+              "2 batatas",
+              "pimenta-de-cheiro a gosto",
+              "1 maço de cheiro-verde (cebolinha e coentro) picado",
+              "4 folhas de chicória (coentro-do-pará) picadas",
+              "1,5 litro de água"
+            ],
+            "modo_preparo": [
+              "Cozinhe as piranhas temperadas na água com metade do tomate e da cebola por 25 minutos.",
+              "Coe o caldo, desfie a carne e descarte as espinhas.",
+              "Refogue o restante dos legumes, junte o caldo, as batatas e a carne desfiada e cozinhe até as batatas amaciarem.",
+              "Ajuste o sal, junte o cheiro-verde e sirva bem quente."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "aruana",
+      "nome_popular": "Aruanã",
+      "outros_nomes": [
+        "Aruanã-branco",
+        "Macaco-d'água"
+      ],
+      "nome_cientifico": "Osteoglossum bicirrhosum",
+      "taxons_inaturalist": [
+        "Osteoglossum bicirrhosum"
+      ],
+      "nivel_identificacao": "espécie",
+      "familia": "Osteoglossidae",
+      "ordem": "Osteoglossiformes",
+      "tamanho": "Pode chegar a cerca de 1 m.",
+      "alimentacao": "Carnívoro de superfície: insetos, aranhas, peixes e até pequenos animais que caem na água.",
+      "habitat": "Lagos de várzea, igapós e margens alagadas.",
+      "caracteristicas": [
+        "Corpo muito alongado e comprimido, prateado com reflexos",
+        "Boca grande voltada para cima",
+        "Dois barbilhões na ponta do queixo",
+        "Nadadeiras dorsal e anal longas, unidas quase até a cauda"
+      ],
+      "curiosidades": "Salta fora d'água para capturar presas em galhos, por isso é chamado de 'macaco-d'água'. O macho incuba os ovos e protege os filhotes dentro da boca.",
+      "importancia": "Consumo regional e comércio de peixes ornamentais (filhotes).",
+      "conservacao": {
+        "status": "Não ameaçado na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": {
+          "inicio": "11-15",
+          "fim": "03-15"
+        },
+        "tamanho_minimo_cm": null,
+        "observacao": "Defeso estadual de 15 de novembro a 15 de março (aruanã e aruanã-preta).",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [
+        "pirarucu"
+      ],
+      "dica_diferenciacao": "Os barbilhões no queixo e o corpo prateado e achatado separam o aruanã do pirarucu.",
+      "descricao": "Peixe alongado e prateado que salta fora d'água para pegar insetos e pequenos animais em galhos. Os filhotes são muito exportados como peixe ornamental.",
+      "distribuicao": "Bacia amazônica e rios das Guianas.",
+      "comportamento": "Nada logo abaixo da superfície, com a boca voltada para cima, à espera de presas que caem na água ou estão em galhos baixos.",
+      "reproducao": "O macho incuba os ovos e protege os filhotes dentro da boca por várias semanas.",
+      "culinaria": {
+        "sabor_textura": "Carne branca e firme.",
+        "espinhas": "Algumas espinhas; preparo em postas ou frito.",
+        "preparo": "Escamar (escamas grandes), limpar e cortar em postas.",
+        "preparos_tipicos": [
+          "Aruanã frito",
+          "Aruanã ensopado"
+        ],
+        "receitas": [
+          {
+            "nome": "Aruanã ensopado",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "1 kg de aruanã em postas",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "2 tomates",
+              "1 cebola",
+              "1 pimentão",
+              "2 colheres (sopa) de azeite",
+              "1 maço de cheiro-verde (cebolinha e coentro) picado",
+              "4 folhas de chicória (coentro-do-pará) picadas"
+            ],
+            "modo_preparo": [
+              "Tempere as postas.",
+              "Refogue cebola, tomate e pimentão no azeite.",
+              "Junte o peixe, um pouco de água, tampe e cozinhe por 20 minutos em fogo baixo.",
+              "Finalize com cheiro-verde e sirva com arroz e pirão."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "surubim",
+      "nome_popular": "Surubim / Caparari",
+      "outros_nomes": [
+        "Pintado",
+        "Caparari",
+        "Surubim-lenha"
+      ],
+      "nome_cientifico": "Pseudoplatystoma spp. (P. punctifer e P. tigrinum)",
+      "taxons_inaturalist": [
+        "Pseudoplatystoma punctifer",
+        "Pseudoplatystoma tigrinum",
+        "Pseudoplatystoma"
+      ],
+      "nivel_identificacao": "gênero",
+      "familia": "Pimelodidae",
+      "ordem": "Siluriformes",
+      "tamanho": "Pode passar de 1 m e 20 kg.",
+      "alimentacao": "Piscívoro, caça principalmente à noite.",
+      "habitat": "Calha dos rios, canais e lagos de várzea; prefere o fundo.",
+      "caracteristicas": [
+        "Bagre 'de couro' (sem escamas), corpo alongado",
+        "Cabeça grande e achatada, com barbilhões longos",
+        "Manchas (surubim) ou faixas onduladas (caparari) escuras sobre fundo cinza",
+        "Ventre claro"
+      ],
+      "curiosidades": "O caparari tem faixas que lembram o padrão de um tigre, daí o nome científico 'tigrinum'.",
+      "importancia": "Peixe de alto valor comercial, apreciado em postas.",
+      "conservacao": {
+        "status": "Não ameaçado na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": {
+          "inicio": "11-15",
+          "fim": "03-15"
+        },
+        "tamanho_minimo_cm": 60,
+        "observacao": "Defeso estadual de 15 de novembro a 15 de março (surubim e caparari). Tamanho mínimo de 60 cm segundo a compilação consultada.",
+        "fonte": "IDAM (2024); pescanaregra.com.br (Amazonas)"
+      },
+      "confundivel_com": [
+        "piraiba"
+      ],
+      "dica_diferenciacao": "A cabeça achatada e os barbilhões longos indicam um bagre; o padrão de manchas separa surubim (pintas) de caparari (faixas).",
+      "descricao": "Grandes bagres de couro com manchas ou faixas escuras, predadores noturnos muito valorizados pela carne sem espinhas.",
+      "distribuicao": "Bacias do Amazonas e do Orinoco (outras espécies do gênero vivem nas bacias do Paraná e São Francisco).",
+      "comportamento": "Caça à noite, perto do fundo, usando os barbilhões para sentir as presas. De dia fica em poços e remansos.",
+      "reproducao": "Faz migração reprodutiva na enchente, com desova no canal do rio.",
+      "culinaria": {
+        "sabor_textura": "Carne branca, firme e saborosa.",
+        "espinhas": "Sem espinhas intermusculares; ótima para postas.",
+        "preparo": "Peixe de couro: não tem escamas. Retire a pele (ou escalde e raspe) e corte em postas.",
+        "preparos_tipicos": [
+          "Postas grelhadas",
+          "Mujica de peixe",
+          "Moqueca",
+          "Postas fritas"
+        ],
+        "receitas": [
+          {
+            "nome": "Mujica de surubim",
+            "rendimento": "6 porções",
+            "ingredientes": [
+              "1 kg de surubim em postas",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "2 tomates",
+              "1 cebola",
+              "1 pimentão",
+              "2 xícaras de farinha d'água fina",
+              "1,5 litro de água",
+              "1 maço de cheiro-verde (cebolinha e coentro) picado",
+              "4 folhas de chicória (coentro-do-pará) picadas"
+            ],
+            "modo_preparo": [
+              "Cozinhe as postas temperadas na água com tomate, cebola e pimentão por 20 minutos.",
+              "Retire o peixe, desfie e descarte a pele e os ossos.",
+              "Volte o peixe desfiado ao caldo e, em fogo baixo, junte a farinha aos poucos, mexendo até engrossar.",
+              "Finalize com cheiro-verde e chicória. Sirva quente."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bodo",
+      "nome_popular": "Bodó",
+      "outros_nomes": [
+        "Acari-bodó",
+        "Acari",
+        "Cascudo"
+      ],
+      "nome_cientifico": "Pterygoplichthys pardalis",
+      "taxons_inaturalist": [
+        "Pterygoplichthys pardalis"
+      ],
+      "nivel_identificacao": "espécie",
+      "familia": "Loricariidae",
+      "ordem": "Siluriformes",
+      "tamanho": "Geralmente entre 25 e 40 cm.",
+      "alimentacao": "Raspa algas, detritos e matéria orgânica do fundo e de troncos.",
+      "habitat": "Lagos de várzea e águas paradas, inclusive com pouco oxigênio.",
+      "caracteristicas": [
+        "Corpo coberto por placas ósseas (armadura)",
+        "Boca ventral em forma de ventosa",
+        "Nadadeira dorsal grande, em forma de vela",
+        "Corpo marrom com manchas escuras, como uma pele de onça"
+      ],
+      "curiosidades": "Consegue respirar ar e sobreviver horas fora d'água. Em outros países, onde foi introduzido, virou espécie invasora.",
+      "importancia": "Muito consumido no Amazonas (caldeirada de bodó, bodó assado), principalmente pela população de menor renda.",
+      "conservacao": {
+        "status": "Não ameaçado na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": null,
+        "tamanho_minimo_cm": null,
+        "observacao": "Não consta na lista de defeso estadual do IDAM de 2024.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [],
+      "dica_diferenciacao": "A armadura de placas e a boca de ventosa são inconfundíveis entre as espécies do sistema.",
+      "descricao": "Cascudo de armadura óssea e boca de ventosa, muito resistente. Barato e popular, é tradicional na culinária do Amazonas.",
+      "distribuicao": "Bacia amazônica; introduzido e invasor em vários países da Ásia e da América do Norte.",
+      "comportamento": "Vive no fundo de lagos e águas paradas, raspando algas e detritos. Respira ar com o intestino e aguenta horas fora d'água.",
+      "reproducao": "Escava tocas nos barrancos, onde o macho guarda os ovos.",
+      "culinaria": {
+        "sabor_textura": "Carne escura, macia e de sabor forte.",
+        "espinhas": "Sem espinhas intermusculares; a carcaça é dura.",
+        "preparo": "Costuma ser preparado inteiro, com a armadura, que é quebrada na hora de comer.",
+        "preparos_tipicos": [
+          "Caldeirada de bodó",
+          "Bodó assado na brasa",
+          "Bodó no tucupi"
+        ],
+        "receitas": [
+          {
+            "nome": "Bodó assado na brasa",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "8 bodós limpos (vísceras retiradas)",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto"
+            ],
+            "modo_preparo": [
+              "Tempere os bodós por dentro com sal, limão, alho e pimenta.",
+              "Coloque diretamente sobre a brasa (com a armadura) por cerca de 20 minutos, virando.",
+              "Abra a carapaça e coma a carne com farinha d'água e molho de pimenta."
+            ]
+          },
+          {
+            "nome": "Caldeirada de bodó",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "8 bodós limpos",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "2 tomates",
+              "1 cebola",
+              "1 pimentão",
+              "3 batatas",
+              "1 litro de água",
+              "1 maço de cheiro-verde (cebolinha e coentro) picado",
+              "4 folhas de chicória (coentro-do-pará) picadas"
+            ],
+            "modo_preparo": [
+              "Ferva os bodós por 5 minutos e descarte a água.",
+              "Refogue os legumes, junte os bodós, as batatas e a água.",
+              "Cozinhe por 25 minutos, ajuste o sal e finalize com cheiro-verde e chicória."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "traira",
+      "nome_popular": "Traíra",
+      "outros_nomes": [
+        "Trairão (espécies maiores)"
+      ],
+      "nome_cientifico": "Hoplias malabaricus",
+      "taxons_inaturalist": [
+        "Hoplias malabaricus"
+      ],
+      "nivel_identificacao": "espécie",
+      "familia": "Erythrinidae",
+      "ordem": "Characiformes",
+      "tamanho": "Geralmente entre 30 e 50 cm.",
+      "alimentacao": "Predadora de emboscada: peixes, sapos e outros pequenos animais.",
+      "habitat": "Águas paradas e rasas, com vegetação: lagos, igarapés e alagados.",
+      "caracteristicas": [
+        "Corpo cilíndrico e robusto, marrom-esverdeado com manchas",
+        "Cabeça grande e boca ampla com dentes caninos",
+        "Sem nadadeira adiposa",
+        "Nadadeira caudal arredondada"
+      ],
+      "curiosidades": "Tolera água com pouco oxigênio e pode ficar enterrada na lama durante a seca.",
+      "importancia": "Pesca de subsistência e esportiva.",
+      "conservacao": {
+        "status": "Não ameaçada na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": null,
+        "tamanho_minimo_cm": null,
+        "observacao": "Não consta na lista de defeso estadual do IDAM de 2024.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [],
+      "dica_diferenciacao": "Corpo cilíndrico, cauda arredondada e dentes caninos aparentes.",
+      "descricao": "Predadora de emboscada, robusta e de dentes afiados, comum em lagos e igarapés de quase toda a América do Sul.",
+      "distribuicao": "Amplamente distribuída na América do Sul, incluindo a bacia amazônica.",
+      "comportamento": "Fica parada entre a vegetação esperando a presa passar. Aguenta água com pouco oxigênio e pode ficar na lama durante a seca.",
+      "reproducao": "Desova em ninhos rasos perto da margem; o casal guarda os ovos e filhotes.",
+      "culinaria": {
+        "sabor_textura": "Carne branca e saborosa.",
+        "espinhas": "Muitas espinhas em Y; ticar antes de fritar.",
+        "preparo": "Escamar, limpar e ticar.",
+        "preparos_tipicos": [
+          "Traíra frita ticada",
+          "Traíra ensopada"
+        ],
+        "receitas": [
+          {
+            "nome": "Traíra frita ticada",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "2 traíras limpas e ticadas",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "fubá ou farinha de trigo para empanar",
+              "óleo para fritar"
+            ],
+            "modo_preparo": [
+              "Tempere bem os peixes, inclusive nos cortes.",
+              "Empane no fubá e frite em óleo bem quente até ficar crocante.",
+              "Sirva com limão e farinha d'água."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "curimata",
+      "nome_popular": "Curimatã",
+      "outros_nomes": [
+        "Curimatá",
+        "Curimba"
+      ],
+      "nome_cientifico": "Prochilodus nigricans",
+      "taxons_inaturalist": [
+        "Prochilodus nigricans"
+      ],
+      "nivel_identificacao": "espécie",
+      "familia": "Prochilodontidae",
+      "ordem": "Characiformes",
+      "tamanho": "Geralmente entre 25 e 35 cm.",
+      "alimentacao": "Detritívoro: raspa lodo e algas do fundo e de troncos.",
+      "habitat": "Rios e lagos de várzea; forma grandes cardumes migratórios.",
+      "caracteristicas": [
+        "Corpo prateado e alto, com escamas ásperas",
+        "Boca com lábios carnosos e muitos dentes pequenos, em forma de ventosa",
+        "Nadadeiras com tons alaranjados ou escuros",
+        "Lembra o jaraqui, mas não tem as listras pretas e amarelas na cauda"
+      ],
+      "curiosidades": "Na época da desova os machos produzem um ronco audível de fora d'água.",
+      "importancia": "Um dos peixes mais desembarcados na Amazônia; base da alimentação de muitas famílias.",
+      "conservacao": {
+        "status": "Não ameaçado na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": null,
+        "tamanho_minimo_cm": null,
+        "observacao": "Não consta na lista de defeso estadual do IDAM de 2024.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [
+        "jaraqui"
+      ],
+      "dica_diferenciacao": "O jaraqui tem listras pretas e amarelas na cauda; o curimatã não.",
+      "descricao": "Peixe de cardume, detritívoro e migrador, entre os mais pescados da bacia amazônica.",
+      "distribuicao": "Bacia amazônica (Brasil, Peru, Colômbia, Equador e Bolívia).",
+      "comportamento": "Forma cardumes enormes que sobem os rios na enchente ('piracema').",
+      "reproducao": "Desova no canal do rio na enchente; os machos 'roncam' durante a desova.",
+      "culinaria": {
+        "sabor_textura": "Carne saborosa, um pouco gordurosa.",
+        "espinhas": "Muitas espinhas finas; ticar antes de fritar.",
+        "preparo": "Escamar, limpar e ticar.",
+        "preparos_tipicos": [
+          "Curimatã frita ticada",
+          "Curimatã assada na brasa",
+          "Caldeirada"
+        ],
+        "receitas": [
+          {
+            "nome": "Curimatã assada na brasa",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "2 curimatãs limpas e ticadas",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto"
+            ],
+            "modo_preparo": [
+              "Tempere os peixes, esfregando bem nos cortes.",
+              "Asse sobre brasa média por cerca de 15 minutos de cada lado.",
+              "Sirva com farinha d'água, vinagrete e baião de dois."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pescada",
+      "nome_popular": "Pescada-branca",
+      "outros_nomes": [
+        "Pescada",
+        "Corvina-de-rio"
+      ],
+      "nome_cientifico": "Plagioscion squamosissimus",
+      "taxons_inaturalist": [
+        "Plagioscion squamosissimus"
+      ],
+      "nivel_identificacao": "espécie",
+      "familia": "Sciaenidae",
+      "ordem": "Perciformes (classificação tradicional)",
+      "tamanho": "Geralmente entre 30 e 50 cm; pode chegar a cerca de 80 cm.",
+      "alimentacao": "Carnívora: peixes e camarões.",
+      "habitat": "Canal dos rios e lagos de várzea; prefere águas mais profundas.",
+      "caracteristicas": [
+        "Corpo prateado e alongado",
+        "Linha lateral bem marcada, chegando até a cauda",
+        "Duas nadadeiras dorsais unidas por uma reentrância",
+        "Boca grande e olhos grandes"
+      ],
+      "curiosidades": "Tem 'pedras' grandes no ouvido (otólitos) e produz sons com a bexiga natatória, como as corvinas do mar.",
+      "importancia": "Peixe comercial importante, vendido em filés.",
+      "conservacao": {
+        "status": "Não ameaçada na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": null,
+        "tamanho_minimo_cm": null,
+        "observacao": "Não consta na lista de defeso estadual do IDAM de 2024.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [],
+      "dica_diferenciacao": "A linha lateral que avança pela cauda e as duas dorsais unidas são típicas das pescadas e corvinas.",
+      "descricao": "Parente de água doce das corvinas marinhas, de carne branca muito apreciada.",
+      "distribuicao": "Bacias do Amazonas, Orinoco e rios das Guianas; introduzida em reservatórios de outras regiões.",
+      "comportamento": "Caça em grupos perto do fundo, principalmente ao entardecer e à noite.",
+      "reproducao": "Desova na coluna d'água; os ovos flutuam e são levados pela correnteza.",
+      "culinaria": {
+        "sabor_textura": "Carne branca, delicada e suave.",
+        "espinhas": "Poucas espinhas; ótima para filé.",
+        "preparo": "Escamar, limpar e filetar.",
+        "preparos_tipicos": [
+          "Filé de pescada frito",
+          "Pescada ao molho",
+          "Caldeirada"
+        ],
+        "receitas": [
+          {
+            "nome": "Filé de pescada ao molho de tomate",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "800 g de filé de pescada",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "3 tomates",
+              "1 cebola",
+              "1 pimentão",
+              "2 colheres (sopa) de azeite",
+              "1 maço de cheiro-verde (cebolinha e coentro) picado",
+              "4 folhas de chicória (coentro-do-pará) picadas"
+            ],
+            "modo_preparo": [
+              "Tempere os filés.",
+              "Refogue cebola, tomate e pimentão no azeite até formar um molho.",
+              "Acomode os filés no molho, tampe e cozinhe por 10 minutos em fogo baixo.",
+              "Finalize com cheiro-verde e sirva com arroz."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mapara",
+      "nome_popular": "Mapará",
+      "outros_nomes": [
+        "Mapará-branco"
+      ],
+      "nome_cientifico": "Hypophthalmus spp.",
+      "taxons_inaturalist": [
+        "Hypophthalmus marginatus",
+        "Hypophthalmus edentatus",
+        "Hypophthalmus"
+      ],
+      "nivel_identificacao": "gênero",
+      "familia": "Pimelodidae",
+      "ordem": "Siluriformes",
+      "tamanho": "Geralmente entre 30 e 50 cm.",
+      "alimentacao": "Filtra o plâncton da água com rastros branquiais longos e finos.",
+      "habitat": "Canal dos rios e lagos de várzea, nadando em meia-água.",
+      "caracteristicas": [
+        "Bagre de couro, prateado, sem escamas",
+        "Olhos posicionados bem baixo na cabeça",
+        "Boca sem dentes",
+        "Barbilhões curtos e nadadeira anal longa"
+      ],
+      "curiosidades": "É um dos poucos bagres que se alimentam filtrando plâncton, como algumas baleias fazem no mar.",
+      "importancia": "Muito pescado no Amazonas e, sobretudo, no Pará (região do Baixo Tocantins).",
+      "conservacao": {
+        "status": "Não ameaçado na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": {
+          "inicio": "11-15",
+          "fim": "03-15"
+        },
+        "tamanho_minimo_cm": null,
+        "observacao": "Defeso estadual de 15 de novembro a 15 de março.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [],
+      "dica_diferenciacao": "Os olhos baixos e a ausência de dentes separam o mapará de outros bagres.",
+      "descricao": "Bagre filtrador de plâncton, prateado e sem escamas, apreciado assado.",
+      "distribuicao": "Bacias do Amazonas, Orinoco e Tocantins.",
+      "comportamento": "Vive em cardumes em meia-água, longe do fundo.",
+      "reproducao": "Desova na enchente.",
+      "culinaria": {
+        "sabor_textura": "Carne gordurosa e muito saborosa.",
+        "espinhas": "Poucas espinhas.",
+        "preparo": "Peixe de couro: retire as vísceras e lave bem; pode ser assado inteiro.",
+        "preparos_tipicos": [
+          "Mapará assado na brasa",
+          "Mapará frito",
+          "Mapará com açaí (Pará)"
+        ],
+        "receitas": [
+          {
+            "nome": "Mapará assado na brasa",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "2 maparás limpos",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto"
+            ],
+            "modo_preparo": [
+              "Tempere os peixes.",
+              "Asse sobre brasa média por 12 a 15 minutos de cada lado.",
+              "Sirva com farinha d'água e, como no Pará, com açaí."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sardinha",
+      "nome_popular": "Sardinha",
+      "outros_nomes": [
+        "Sardinha-de-água-doce",
+        "Sardinhão"
+      ],
+      "nome_cientifico": "Triportheus spp.",
+      "taxons_inaturalist": [
+        "Triportheus angulatus",
+        "Triportheus albus",
+        "Triportheus auritus",
+        "Triportheus"
+      ],
+      "nivel_identificacao": "gênero",
+      "familia": "Triportheidae",
+      "ordem": "Characiformes",
+      "tamanho": "Geralmente entre 15 e 25 cm.",
+      "alimentacao": "Onívora: insetos, frutos, sementes e zooplâncton.",
+      "habitat": "Lagos de várzea e margens dos rios, perto da superfície.",
+      "caracteristicas": [
+        "Corpo prateado e achatado",
+        "Peito projetado em quilha (lembra um peito de ave)",
+        "Nadadeiras peitorais longas",
+        "Boca voltada para cima"
+      ],
+      "curiosidades": "O peito em quilha e as peitorais longas ajudam a dar arrancadas e até pequenos saltos fora d'água.",
+      "importancia": "Peixe popular e barato, muito consumido frito.",
+      "conservacao": {
+        "status": "Não ameaçada na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": {
+          "inicio": "11-15",
+          "fim": "03-15"
+        },
+        "tamanho_minimo_cm": null,
+        "observacao": "Defeso estadual de 15 de novembro a 15 de março.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [],
+      "dica_diferenciacao": "O peito em quilha é a marca da sardinha de água doce.",
+      "descricao": "Pequeno peixe prateado de peito em quilha, comum nos lagos de várzea.",
+      "distribuicao": "Bacias do Amazonas, Orinoco, Paraná e rios das Guianas.",
+      "comportamento": "Nada em cardumes perto da superfície, pegando insetos e frutos.",
+      "reproducao": "Desova na enchente, em migração.",
+      "culinaria": {
+        "sabor_textura": "Carne saborosa.",
+        "espinhas": "Muitas espinhas pequenas; frita bem crocante fica fácil de comer.",
+        "preparo": "Escamar e limpar; ticar as maiores.",
+        "preparos_tipicos": [
+          "Sardinha frita",
+          "Sardinha assada"
+        ],
+        "receitas": [
+          {
+            "nome": "Sardinha frita crocante",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "1 kg de sardinhas limpas",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "farinha de trigo ou de milho",
+              "óleo para fritar"
+            ],
+            "modo_preparo": [
+              "Tempere as sardinhas.",
+              "Passe na farinha e frite em óleo bem quente até ficarem crocantes.",
+              "Sirva com limão, farinha d'água e baião de dois."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "piraiba",
+      "nome_popular": "Piraíba / Filhote",
+      "outros_nomes": [
+        "Filhote (jovem)",
+        "Piratinga"
+      ],
+      "nome_cientifico": "Brachyplatystoma filamentosum",
+      "taxons_inaturalist": [
+        "Brachyplatystoma filamentosum"
+      ],
+      "nivel_identificacao": "espécie",
+      "familia": "Pimelodidae",
+      "ordem": "Siluriformes",
+      "tamanho": "O maior bagre da Amazônia: pode passar de 3 m e 200 kg. Os jovens, chamados de filhote, são os mais vendidos.",
+      "alimentacao": "Piscívoro, no topo da cadeia alimentar.",
+      "habitat": "Canal profundo dos grandes rios.",
+      "caracteristicas": [
+        "Bagre de couro gigante, cinza no dorso e claro no ventre",
+        "Cabeça larga e achatada",
+        "Barbilhões longos (muito longos nos jovens)",
+        "Jovens com pintas escuras no corpo"
+      ],
+      "curiosidades": "Histórias ribeirinhas falam de piraíbas capazes de engolir pessoas; são lendas, mas mostram o tamanho que o peixe alcança.",
+      "importancia": "Carne valorizada; o filhote é peixe nobre nos restaurantes de Belém e Manaus.",
+      "conservacao": {
+        "status": "Sem avaliação de ameaça cadastrada nesta base",
+        "fonte": "—"
+      },
+      "regras": {
+        "defeso": null,
+        "tamanho_minimo_cm": null,
+        "observacao": "Não consta na lista de defeso estadual do IDAM de 2024; verifique a norma vigente.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [
+        "dourada",
+        "surubim"
+      ],
+      "dica_diferenciacao": "A dourada tem coloração dourada/prateada; a piraíba é cinza e, jovem, pintada.",
+      "descricao": "Bagre gigante e grande migrador, topo da cadeia alimentar dos rios amazônicos.",
+      "distribuicao": "Bacias do Amazonas e do Orinoco.",
+      "comportamento": "Vive no fundo dos canais profundos e faz longas migrações.",
+      "reproducao": "Desova nas cabeceiras; as larvas descem o rio até o estuário, onde os jovens crescem.",
+      "culinaria": {
+        "sabor_textura": "Carne branca, firme e sem espinhas.",
+        "espinhas": "Sem espinhas intermusculares.",
+        "preparo": "Peixe de couro: retire a pele e corte em postas.",
+        "preparos_tipicos": [
+          "Postas de filhote grelhadas",
+          "Filhote ao molho",
+          "Caldeirada"
+        ],
+        "receitas": [
+          {
+            "nome": "Postas de filhote grelhadas",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "4 postas de filhote",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "2 colheres (sopa) de azeite ou manteiga"
+            ],
+            "modo_preparo": [
+              "Tempere as postas e deixe descansar 20 minutos.",
+              "Grelhe em frigideira ou chapa bem quente com azeite, 5 a 6 minutos de cada lado.",
+              "Sirva com arroz, legumes e molho de limão."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dourada",
+      "nome_popular": "Dourada",
+      "outros_nomes": [
+        "Douradinha (jovem)"
+      ],
+      "nome_cientifico": "Brachyplatystoma rousseauxii",
+      "taxons_inaturalist": [
+        "Brachyplatystoma rousseauxii"
+      ],
+      "nivel_identificacao": "espécie",
+      "familia": "Pimelodidae",
+      "ordem": "Siluriformes",
+      "tamanho": "Pode passar de 1,5 m.",
+      "alimentacao": "Piscívora.",
+      "habitat": "Canal dos grandes rios, de águas brancas.",
+      "caracteristicas": [
+        "Bagre de couro de cor dourada a prateada",
+        "Cabeça achatada",
+        "Nadadeira caudal escura e bifurcada",
+        "Barbilhões curtos nos adultos"
+      ],
+      "curiosidades": "Faz a maior migração conhecida de um peixe de água doce: do estuário do Amazonas até perto dos Andes, milhares de quilômetros.",
+      "importancia": "Pesca comercial importante em toda a calha do Amazonas.",
+      "conservacao": {
+        "status": "Sem avaliação de ameaça cadastrada nesta base",
+        "fonte": "—"
+      },
+      "regras": {
+        "defeso": null,
+        "tamanho_minimo_cm": null,
+        "observacao": "Não consta na lista de defeso estadual do IDAM de 2024; verifique a norma vigente.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [
+        "piraiba"
+      ],
+      "dica_diferenciacao": "A cor dourada a diferencia da piraíba, que é cinza.",
+      "descricao": "Bagre dourado, campeão de migração entre os peixes de água doce.",
+      "distribuicao": "Bacias do Amazonas e do Orinoco.",
+      "comportamento": "Migra em grupos pelo canal dos rios.",
+      "reproducao": "Desova nas cabeceiras dos rios andinos; as larvas descem até o estuário, onde os jovens crescem.",
+      "culinaria": {
+        "sabor_textura": "Carne clara, firme e saborosa.",
+        "espinhas": "Sem espinhas intermusculares.",
+        "preparo": "Retire a pele e corte em postas.",
+        "preparos_tipicos": [
+          "Moqueca de dourada",
+          "Postas grelhadas",
+          "Caldeirada"
+        ],
+        "receitas": [
+          {
+            "nome": "Moqueca de dourada",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "1 kg de dourada em postas",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "2 tomates",
+              "1 cebola",
+              "1 pimentão",
+              "200 ml de leite de coco",
+              "2 colheres (sopa) de azeite",
+              "1 maço de cheiro-verde (cebolinha e coentro) picado",
+              "4 folhas de chicória (coentro-do-pará) picadas"
+            ],
+            "modo_preparo": [
+              "Tempere as postas.",
+              "Na panela, faça camadas de cebola, tomate e pimentão e acomode as postas.",
+              "Regue com azeite e leite de coco, tampe e cozinhe por 20 minutos.",
+              "Finalize com cheiro-verde e sirva com arroz e pirão."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "aracu",
+      "nome_popular": "Aracu",
+      "outros_nomes": [
+        "Piau",
+        "Aracu-cabeça-gorda",
+        "Aracu-comum"
+      ],
+      "nome_cientifico": "Leporinus spp. e Schizodon spp.",
+      "taxons_inaturalist": [
+        "Leporinus",
+        "Schizodon",
+        "Megaleporinus"
+      ],
+      "nivel_identificacao": "gênero",
+      "familia": "Anostomidae",
+      "ordem": "Characiformes",
+      "tamanho": "Geralmente entre 20 e 40 cm.",
+      "alimentacao": "Onívoro: frutos, sementes, folhas, algas e pequenos invertebrados.",
+      "habitat": "Rios e lagos, perto das margens e do fundo.",
+      "caracteristicas": [
+        "Corpo alongado e cilíndrico",
+        "Boca pequena, com dentes incisivos de 'roedor'",
+        "Faixas verticais ou manchas escuras no corpo, conforme a espécie"
+      ],
+      "curiosidades": "Os dentes da frente lembram os de um coelho, daí o nome científico Leporinus ('pequena lebre').",
+      "importancia": "Pescado comercial e de subsistência.",
+      "conservacao": {
+        "status": "Não ameaçado na lista nacional (gênero com várias espécies)",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": null,
+        "tamanho_minimo_cm": null,
+        "observacao": "Não consta na lista de defeso estadual do IDAM de 2024.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [
+        "curimata",
+        "matrinxa"
+      ],
+      "dica_diferenciacao": "A boca pequena com dentes de roedor é a marca dos aracus.",
+      "descricao": "Grupo de peixes de boca pequena e dentes de roedor, comuns nos rios amazônicos.",
+      "distribuicao": "Toda a América do Sul tropical, incluindo a bacia amazônica.",
+      "comportamento": "Vivem em pequenos grupos perto das margens.",
+      "reproducao": "Migração reprodutiva na enchente.",
+      "culinaria": {
+        "sabor_textura": "Carne saborosa.",
+        "espinhas": "Tem espinhas; ticar para fritar.",
+        "preparo": "Escamar, limpar e ticar.",
+        "preparos_tipicos": [
+          "Aracu frito",
+          "Aracu assado"
+        ],
+        "receitas": [
+          {
+            "nome": "Aracu assado na brasa",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "2 aracus limpos e ticados",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto"
+            ],
+            "modo_preparo": [
+              "Tempere bem os peixes.",
+              "Asse sobre brasa média por 12 a 15 minutos de cada lado.",
+              "Sirva com farinha d'água e vinagrete."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "acara_acu",
+      "nome_popular": "Acará-açu",
+      "outros_nomes": [
+        "Oscar",
+        "Apaiari"
+      ],
+      "nome_cientifico": "Astronotus spp.",
+      "taxons_inaturalist": [
+        "Astronotus ocellatus",
+        "Astronotus"
+      ],
+      "nivel_identificacao": "gênero",
+      "familia": "Cichlidae",
+      "ordem": "Cichliformes",
+      "tamanho": "Geralmente entre 20 e 35 cm.",
+      "alimentacao": "Carnívoro: peixes pequenos, camarões e insetos.",
+      "habitat": "Lagos de várzea e águas paradas com vegetação.",
+      "caracteristicas": [
+        "Corpo alto e oval, escuro com manchas alaranjadas",
+        "Ocelo (mancha em forma de olho) na base da cauda",
+        "Cabeça grande e boca ampla"
+      ],
+      "curiosidades": "Conhecido no mundo todo como 'oscar', é um dos peixes ornamentais mais populares em aquários.",
+      "importancia": "Consumo regional e comércio ornamental.",
+      "conservacao": {
+        "status": "Não ameaçado na lista nacional",
+        "fonte": "Portaria GM/MMA nº 1.667/2026"
+      },
+      "regras": {
+        "defeso": null,
+        "tamanho_minimo_cm": null,
+        "observacao": "Não consta na lista de defeso estadual do IDAM de 2024.",
+        "fonte": "IDAM (2024)"
+      },
+      "confundivel_com": [
+        "tucunare"
+      ],
+      "dica_diferenciacao": "O tucunaré é alongado e tem faixas verticais; o acará-açu é alto e oval.",
+      "descricao": "Ciclídeo de lagos de várzea, famoso nos aquários do mundo como 'oscar'.",
+      "distribuicao": "Bacia amazônica; introduzido em outras regiões e países.",
+      "comportamento": "Territorial, vive em águas calmas entre a vegetação.",
+      "reproducao": "O casal desova sobre pedras ou troncos e cuida dos ovos e filhotes.",
+      "culinaria": {
+        "sabor_textura": "Carne branca e saborosa.",
+        "espinhas": "Poucas espinhas.",
+        "preparo": "Escamar e limpar; preparar inteiro.",
+        "preparos_tipicos": [
+          "Acará-açu assado",
+          "Acará-açu frito"
+        ],
+        "receitas": [
+          {
+            "nome": "Acará-açu frito",
+            "rendimento": "4 porções",
+            "ingredientes": [
+              "4 acarás-açu limpos",
+              "sal a gosto",
+              "suco de 2 limões",
+              "3 dentes de alho amassados",
+              "pimenta-do-reino a gosto",
+              "farinha de trigo",
+              "óleo para fritar"
+            ],
+            "modo_preparo": [
+              "Faça cortes rasos nas laterais e tempere.",
+              "Passe na farinha e frite em óleo quente até dourar.",
+              "Sirva com arroz, feijão e farinha."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "fora_do_escopo_para_avaliacao": {
+    "descricao": "Táxons de peixes amazônicos que NÃO fazem parte das classes do modelo. Usados só para medir se o sistema rejeita peixes desconhecidos (avaliação de 'fora do escopo').",
+    "taxons_inaturalist": [
+      "Symphysodon",
+      "Pterophyllum scalare",
+      "Potamotrygon",
+      "Electrophorus",
+      "Paracheirodon",
+      "Hoplosternum littorale",
+      "Colomesus asellus",
+      "Brachyplatystoma vaillantii",
+      "Calophysus macropterus",
+      "Pellona"
+    ]
+  },
+  "culinaria_geral": {
+    "aviso": "Receitas tradicionais da culinária amazônica, para inspiração; ajuste temperos e tempos ao seu gosto. Não compre nem consuma peixe capturado durante o defeso.",
+    "dicas": [
+      "Ticar: em peixes com espinhas em Y (jaraqui, curimatã, matrinxã, traíra, aracu), faça cortes transversais a cada 0,5 cm dos dois lados, sem separar o peixe. As espinhas ficam curtas e crocantes depois de fritas.",
+      "Peixes de escama: escame no sentido do rabo para a cabeça, retire vísceras e guelras e lave em água corrente com limão.",
+      "Peixes de couro (bagres como surubim, filhote, dourada, mapará): não têm escamas; retire a pele ou escalde rapidamente e raspe.",
+      "Conservação: mantenha o peixe no gelo logo após a pesca ou compra. Olhos brilhantes, guelras vermelhas e carne firme indicam peixe fresco.",
+      "Temperos amazônicos: chicória (coentro-do-pará), cheiro-verde, pimenta-de-cheiro, tucupi, jambu e farinha d'água."
+    ]
+  }
+}

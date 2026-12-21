@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeixeVision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<style>
+:root{
+  --rio:#0d3b3a; --rio-2:#14524f; --folha:#2f7d4f; --agua:#e9f2ef; --papel:#f7f5ef;
+  --tinta:#17201f; --suave:#5d6b68; --linha:#d9e0dc; --urucum:#c4471c; --sol:#d99a17; --branco:#fff;
+  --ok:#2f7d4f; --duvida:#b7791f; --fora:#6b7280;
+  --raio:14px; --sombra:0 1px 2px rgba(0,0,0,.06),0 4px 16px rgba(13,59,58,.08);
+}
+*{box-sizing:border-box} html,body{margin:0}
+body{background:var(--papel);color:var(--tinta);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+header{background:var(--rio);color:#fff;padding:18px 16px 0}
+.topo{max-width:1040px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.marca h1{font-size:28px} .marca p{margin:2px 0 14px;color:#b9d3cd;font-size:13px}
+.estado{font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);margin-bottom:14px}
+nav{max-width:1040px;margin:0 auto;display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;color:#cfe3de;padding:10px 14px;font:600 14px Inter;cursor:pointer;border-radius:10px 10px 0 0;white-space:nowrap}
+nav button.ativo{background:var(--papel);color:var(--rio)}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+.aba{display:none} .aba.ativa{display:block}
+.cartao{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);padding:18px}
+.grade{display:grid;gap:16px} @media(min-width:820px){.duas{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.zona{display:block;border:2px dashed #a9c2bb;border-radius:var(--raio);background:var(--agua);padding:26px 16px;text-align:center;cursor:pointer;transition:.15s}
+.zona:hover,.zona.sobre{border-color:var(--folha);background:#dfece7}
+.zona strong{display:block;font-size:16px;color:var(--rio)} .zona span{color:var(--suave);font-size:13px}
+.previa{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-top:14px;display:none;background:#eee}
+.botao{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:10px 16px;font:600 14px Inter;cursor:pointer;background:var(--rio);color:#fff}
+.botao.sec{background:var(--agua);color:var(--rio)} .botao.perigo{background:#fbe9e3;color:var(--urucum)}
+.botao:disabled{opacity:.5;cursor:default}
+.linha-botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input[type=text],select{font:14px Inter;padding:9px 10px;border:1px solid var(--linha);border-radius:10px;width:100%;background:#fff}
+.selo{display:inline-block;font:600 12px Inter;padding:3px 10px;border-radius:99px;color:#fff}
+.selo.identificado{background:var(--ok)} .selo.incerto{background:var(--duvida)} .selo.fora_do_escopo{background:var(--fora)}
+.nome{font-size:30px;margin-top:8px;color:var(--rio)} .cient{font-style:italic;color:var(--suave)}
+.medidor{height:10px;background:#e7ece9;border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.medidor i{display:block;height:100%;background:var(--folha);border-radius:99px}
+.top3 .item{display:grid;grid-template-columns:120px 1fr 52px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.top3 .medidor{margin:0;height:8px} .top3 .medidor i{background:#7fa99c}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.imgs figure{margin:0} .imgs img{width:100%;border-radius:10px;aspect-ratio:1;object-fit:cover}
+figcaption{font-size:12px;color:var(--suave);margin-top:4px}
+.alerta{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
+.alerta.alto{background:#fbe9e3;color:#7a2a10;border-left:4px solid var(--urucum)}
+.alerta.medio{background:#fdf3dc;color:#6b4a07;border-left:4px solid var(--sol)}
+.alerta.info{background:var(--agua);color:var(--rio);border-left:4px solid var(--rio-2)}
+.ficha dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:10px 0} .ficha dt{color:var(--suave);font-size:13px} .ficha dd{margin:0}
+.ficha ul{margin:6px 0 0;padding-left:18px}
+.chips{display:flex;gap:6px;flex-wrap:wrap} .chip{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--agua);color:var(--rio)}
+.chip.vermelho{background:#fbe9e3;color:var(--urucum)} .chip.cinza{background:#eceeed;color:#555}
+.especies{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.especies .cartao{cursor:pointer;padding:14px} .especies .cartao:hover{border-color:#9dbdb3}
+.especies h3{font-size:19px;color:var(--rio)}
+.hist{display:grid;gap:10px}
+.hist .cartao{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px}
+.hist img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#eee}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.numeros .cartao b{display:block;font:700 26px Fraunces,serif;color:var(--rio)} .numeros .cartao span{font-size:13px;color:var(--suave)}
+table{width:100%;border-collapse:collapse;font-size:14px} th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--linha)} th{color:var(--suave);font-weight:600}
+.figs{display:grid;gap:14px} .figs img{width:100%;border-radius:10px;border:1px solid var(--linha);background:#fff}
+.carregando{display:none;align-items:center;gap:10px;color:var(--suave);margin-top:12px}
+.giro{width:20px;height:20px;border:3px solid #cfe0da;border-top-color:var(--folha);border-radius:50%;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.vazio{color:var(--suave);text-align:center;padding:30px}
+.modal{position:fixed;inset:0;background:rgba(10,30,30,.5);display:none;align-items:flex-start;justify-content:center;padding:40px 12px;overflow:auto;z-index:9}
+.modal .cartao{max-width:680px;width:100%}
+.muted{color:var(--suave);font-size:13px}
+.nota{font-size:12px;color:var(--suave);margin-top:16px}
+.selo.genero{background:#3b7a8f}
+details.sec{border-top:1px solid var(--linha);padding:10px 0}
+details.sec>summary{cursor:pointer;font:600 16px Fraunces,serif;color:var(--rio);list-style:none}
+details.sec>summary::after{content:" +";color:var(--suave)} details.sec[open]>summary::after{content:" −"}
+.receita{background:var(--agua);border-radius:10px;padding:10px 12px;margin:8px 0}
+.receita summary{cursor:pointer;font-weight:600;color:var(--rio)}
+.receita ol,.receita ul{margin:6px 0;padding-left:20px}
+.foto-ref{width:100%;max-height:300px;object-fit:cover;border-radius:12px;background:#eee}
+.mapa{height:260px;border-radius:12px;margin-top:8px;border:1px solid var(--linha)}
+.barra-ferr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.barra-ferr input{flex:1;min-width:200px}
+.chip.ativo{background:var(--rio);color:#fff} .chip[data-f]{cursor:pointer}
+.cal{border-collapse:collapse;font-size:13px} .cal td,.cal th{padding:3px;text-align:center;border:0}
+.cal td.cnome{text-align:left;padding-right:10px;white-space:nowrap;cursor:pointer;color:var(--rio)}
+.cal i{display:block;width:20px;height:16px;border-radius:3px;background:#e7ece9} .cal i.on{background:var(--urucum)}
+.cal th.agora,.cal td.agora i{outline:2px solid var(--tinta)}
+.mini{width:52px;height:52px;border-radius:10px;object-fit:cover;float:right;margin-left:8px;background:var(--agua)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <div class="marca"><h1>🐟 PeixeVision</h1><p>Identificação de peixes amazônicos por Visão Computacional · IFAM Parintins</p></div>
+    <div class="estado" id="estado">verificando modelo…</div>
+  </div>
+  <nav>
+    <button class="ativo" data-aba="identificar">Identificar</button>
+    <button data-aba="especies">Espécies</button>
+    <button data-aba="historico">Histórico</button>
+    <button data-aba="modelo">Sobre o modelo</button>
+  </nav>
+</header>
+
+<main>
+  <!-- IDENTIFICAR -->
+  <section class="aba ativa" id="aba-identificar">
+    <div class="grade duas">
+      <div class="cartao">
+        <label class="zona" id="zona">
+          <strong>Enviar ou tirar foto do peixe</strong>
+          <span>Peixe inteiro, de lado, bem iluminado. JPG ou PNG.</span>
+          <input type="file" id="arquivo" accept="image/*" capture="environment" hidden>
+        </label>
+        <img id="previa" class="previa" alt="">
+        <div style="margin-top:12px"><input type="text" id="local" placeholder="Local (opcional) — ex.: Feira do Bagaço, Parintins"></div>
+        <div class="carregando" id="carregando"><div class="giro"></div> Analisando com a rede neural…</div>
+      </div>
+      <div id="resultado"><div class="cartao vazio">O resultado aparece aqui.</div></div>
+    </div>
+  </section>
+
+  <!-- ESPÉCIES -->
+  <section class="aba" id="aba-especies">
+    <div class="barra-ferr">
+      <input type="text" id="busca" placeholder="🔎 Buscar por nome popular ou científico">
+      <button class="botao sec" onclick="abrirCalendario()">📅 Calendário do defeso</button>
+      <button class="botao sec" onclick="abrirDicas()">🔪 Dicas de preparo</button>
+    </div>
+    <div class="chips" id="filtros" style="margin-bottom:12px">
+      <span class="chip ativo" data-f="todas">Todas</span><span class="chip" data-f="modelo">No modelo</span>
+      <span class="chip" data-f="receitas">🍲 Com receitas</span><span class="chip" data-f="defeso">🚫 Em defeso</span>
+      <span class="chip" data-f="parintins">📍 Perto de Parintins</span>
+    </div>
+    <p class="muted" id="contagem-especies"></p>
+    <div class="especies" id="lista-especies"></div>
+    <p class="muted" id="aviso-especies"></p>
+  </section>
+
+  <!-- HISTÓRICO -->
+  <section class="aba" id="aba-historico">
+    <div class="numeros" id="numeros"></div>
+    <div class="linha-botoes" style="margin:0 0 14px"><a class="botao sec" href="/api/retreino/exportar">⬇ Exportar fotos rotuladas para retreino</a></div>
+    <div class="hist" id="lista-historico"></div>
+  </section>
+
+  <!-- MODELO -->
+  <section class="aba" id="aba-modelo"><div id="info-modelo" class="grade"></div></section>
+</main>
+
+<div class="modal" id="modal"><div class="cartao" id="modal-conteudo"></div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const pct = v => (v == null ? "—" : (v * 100).toFixed(1).replace(".", ",") + "%");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ROTULO = {identificado:"Identificado", incerto:"Incerto", fora_do_escopo:"Fora do escopo", genero:"Gênero identificado"};
+let ESPECIES = [], DADOS_ESPECIES = null, FILTRO = "todas";
+const semAcento = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+async function api(caminho, opcoes) {
+  const r = await fetch(caminho, opcoes);
+  const corpo = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(corpo.detail || `Erro ${r.status}`);
+  return corpo;
+}
+
+// ---------- abas
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("ativo", x === b));
+  document.querySelectorAll(".aba").forEach(a => a.classList.toggle("ativa", a.id === "aba-" + b.dataset.aba));
+  ({especies: carregarEspecies, historico: carregarHistorico, modelo: carregarModelo})[b.dataset.aba]?.();
+});
+
+// ---------- estado
+api("/api/saude").then(s => {
+  $("#estado").textContent = s.modelo_carregado ? `modelo ${s.arquitetura} · ${s.classes.length} espécies` : "⚠ modelo não carregado";
+}).catch(() => $("#estado").textContent = "⚠ API indisponível");
+api("/api/especies").then(d => ESPECIES = d.especies);
+
+// ---------- identificar
+const zona = $("#zona"), entrada = $("#arquivo");
+["dragover","dragenter"].forEach(e => zona.addEventListener(e, ev => {ev.preventDefault(); zona.classList.add("sobre")}));
+["dragleave","drop"].forEach(e => zona.addEventListener(e, ev => {ev.preventDefault(); zona.classList.remove("sobre")}));
+zona.addEventListener("drop", ev => ev.dataTransfer.files[0] && identificar(ev.dataTransfer.files[0]));
+entrada.onchange = () => entrada.files[0] && identificar(entrada.files[0]);
+
+async function identificar(arquivo) {
+  const prev = $("#previa");
+  prev.src = URL.createObjectURL(arquivo); prev.style.display = "block";
+  $("#carregando").style.display = "flex"; $("#resultado").innerHTML = "";
+  const fd = new FormData(); fd.append("arquivo", arquivo);
+  if ($("#local").value.trim()) fd.append("local", $("#local").value.trim());
+  try {
+    const r = await api("/api/identificar", {method: "POST", body: fd});
+    mostrarResultado(r, prev.src);
+  } catch (e) {
+    $("#resultado").innerHTML = `<div class="cartao"><div class="alerta alto">${esc(e.message)}</div></div>`;
+  } finally { $("#carregando").style.display = "none"; entrada.value = ""; }
+}
+
+function barrasTop(top) {
+  return `<div class="top3">${top.map(t => `<div class="item"><span>${esc(t.nome_popular)}</span>
+    <div class="medidor"><i style="width:${(t.confianca*100).toFixed(1)}%"></i></div><span>${pct(t.confianca)}</span></div>`).join("")}</div>`;
+}
+
+function linha(rot, val) { return val ? `<dt>${rot}</dt><dd>${esc(val)}</dd>` : ""; }
+
+function htmlReceita(r) {
+  return `<details class="receita"><summary>🍽️ ${esc(r.nome)} <span class="muted">· ${esc(r.rendimento)}</span></summary>
+    <b>Ingredientes</b><ul>${r.ingredientes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    <b>Modo de preparo</b><ol>${r.modo_preparo.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
+    ${r.dica ? `<div class="alerta info">Dica: ${esc(r.dica)}</div>` : ""}</details>`;
+}
+
+function htmlFicha(e, comMapa = false) {
+  if (!e) return "";
+  const sd = e.situacao_defeso || {}, c = e.culinaria || {}, rg = e.regras || {};
+  const ref = e.foto_referencia;
+  const links = Object.entries(e.links || {}).map(([n, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">🔗 ${esc(n)}</a>`).join(" ");
+  return `<div class="ficha">
+    ${ref ? `<img class="foto-ref" src="/api/especies/${e.id}/foto" alt="foto de referência"><div class="nota" style="margin-top:4px">Foto: ${esc(ref.atribuicao)} (${esc(ref.licenca)}) via <a href="${esc(ref.observacao_url)}" target="_blank" rel="noopener">iNaturalist</a></div>` : ""}
+    ${e.dossie_do_grupo ? `<div class="alerta info">Biologia, pesca e culinária do grupo ${esc(e.dossie_do_grupo)}.</div>` : ""}
+    <p>${esc(e.descricao)}</p>${e.fonte_descricao ? `<p class="nota">Fonte: ${esc(e.fonte_descricao)}</p>` : ""}
+    <details class="sec" open><summary>🧬 Identificação</summary><dl>
+      ${linha("Família / ordem", `${e.familia || "—"} · ${e.ordem || "—"}`)}${linha("Outros nomes", (e.outros_nomes || []).join(", "))}${linha("Tamanho", e.tamanho)}</dl>
+      <ul>${(e.caracteristicas || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${e.dica_diferenciacao ? `<div class="alerta info"><b>Não confunda:</b> ${esc(e.dica_diferenciacao)}</div>` : ""}</details>
+    <details class="sec" open><summary>🌊 Onde e como vive</summary><dl>
+      ${linha("Habitat", e.habitat)}${linha("Distribuição", e.distribuicao)}${linha("Alimentação", e.alimentacao)}
+      ${linha("Comportamento", e.comportamento)}${linha("Reprodução", e.reproducao)}
+      ${linha("Registrada em", (e.locais_registro || []).slice(0, 10).map(([l, n]) => `${l} (${n})`).join(", "))}</dl>
+      ${e.registros_perto_de_parintins ? `<div class="alerta info">📍 ${e.registros_perto_de_parintins} registro(s) a até 200 km de Parintins.</div>` : ""}
+      ${comMapa && (e.ocorrencias || []).length ? `<div id="mapa" class="mapa"></div><div class="nota">Pontos de observações do iNaturalist usadas no projeto.</div>` : ""}</details>
+    <details class="sec" open><summary>⚖️ Pesca e conservação</summary><dl>
+      ${linha("Conservação", e.conservacao && `${e.conservacao.status} — ${e.conservacao.fonte}`)}
+      ${e.conservacao_iucn && e.conservacao_iucn.status !== e.conservacao?.status ? linha("Lista vermelha (IUCN)", e.conservacao_iucn.status) : ""}
+      ${linha("Defeso", sd.texto)}${linha("Regras", rg.observacao && `${rg.observacao}${rg.fonte && rg.fonte !== "—" ? ` (${rg.fonte})` : ""}`)}</dl>
+      ${rg.tamanho_minimo_cm ? `<div>Mediu o peixe? <input type="number" min="1" style="width:90px" placeholder="cm" oninput="verificarTamanho(this, ${rg.tamanho_minimo_cm})"> <span></span></div>` : ""}</details>
+    <details class="sec" ${(c.receitas || []).length ? "open" : ""}><summary>🍲 Na cozinha</summary><dl>
+      ${linha("Sabor e textura", c.sabor_textura)}${linha("Espinhas", c.espinhas)}${linha("Como limpar e preparar", c.preparo)}</dl>
+      ${c.observacao ? `<p class="muted">${esc(c.observacao)}</p>` : ""}
+      <div class="chips">${(c.preparos_tipicos || []).map(p => `<span class="chip">${esc(p)}</span>`).join("")}</div>
+      ${(c.receitas || []).map(htmlReceita).join("")}</details>
+    <details class="sec"><summary>✨ Curiosidades e importância</summary>
+      ${e.curiosidades ? `<p><b>Curiosidade:</b> ${esc(e.curiosidades)}</p>` : ""}${e.importancia ? `<p><b>Importância:</b> ${esc(e.importancia)}</p>` : ""}</details>
+    ${links ? `<div class="chips" style="margin-top:10px">${links}</div>` : ""}
+  </div>`;
+}
+
+function verificarTamanho(inp, minimo) {
+  const v = parseFloat(inp.value), alvo = inp.nextElementSibling;
+  alvo.innerHTML = !v ? "" : v >= minimo ? `<b style="color:var(--ok)">✔ acima do mínimo de ${minimo} cm</b>`
+    : `<b style="color:var(--urucum)">✖ abaixo de ${minimo} cm — devolva o peixe à água</b>`;
+}
+
+function desenharMapa(e) {
+  const div = document.getElementById("mapa");
+  if (!div) return;
+  if (!window.L) { div.nextElementSibling?.remove(); div.remove(); return; }  // sem internet: sem mapa
+  const mapa = L.map(div).setView([-3.5, -60], 4);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 12, attribution: "© OpenStreetMap"}).addTo(mapa);
+  const pts = e.ocorrencias.map(([la, lo]) => L.circleMarker([la, lo], {radius: 4, color: "#c4471c", weight: 1, fillOpacity: .6}).addTo(mapa));
+  L.marker([-2.628, -56.736]).addTo(mapa).bindTooltip("Parintins");
+  if (pts.length) mapa.fitBounds(L.featureGroup(pts).getBounds().pad(0.2));
+}
+
+function mostrarResultado(r, urlOriginal) {
+  const e = r.especie;
+  const opcoes = ESPECIES.map(s => `<option value="${s.id}">${esc(s.nome_popular)}</option>`).join("") + `<option value="outra">Outra espécie</option>`;
+  $("#resultado").innerHTML = `<div class="cartao">
+    <span class="selo ${r.decisao}">${ROTULO[r.decisao]}</span>
+    ${e ? `<h2 class="nome">${esc(e.nome_popular)}</h2><div class="cient">${esc(e.nome_cientifico)}</div>`
+        : r.grupo ? `<h2 class="nome">Gênero ${esc(r.grupo.nome)}</h2>` : `<h2 class="nome">Espécie não reconhecida</h2>`}
+    <p>${esc(r.mensagem)}</p>
+    ${r.grupo ? `<div class="chips">${r.grupo.especies.map(g => `<span class="chip" style="cursor:pointer" onclick="abrirEspecie('${g.id}')">${esc(g.nome_popular)} ${pct(g.confianca)}</span>`).join("")}</div>` : ""}
+    ${e ? `<div class="muted">Confiança da classificação</div><div class="medidor"><i style="width:${(r.confianca*100).toFixed(1)}%"></i></div><b>${pct(r.confianca)}</b>
+      <span class="muted"> · similaridade com a espécie ${r.similaridade.toFixed(2).replace(".", ",")}</span>` : ""}
+    ${(r.avisos_imagem||[]).map(a => `<div class="alerta medio">📷 ${esc(a)}</div>`).join("")}
+    ${(r.alertas||[]).map(a => `<div class="alerta ${a.nivel}">${a.tipo==="defeso"?"🚫":"ℹ️"} ${esc(a.texto)}</div>`).join("")}
+    <h3 style="font-size:16px;margin-top:14px">${e ? "Top-3" : "Espécies mais parecidas (não é identificação)"}</h3>
+    ${barrasTop(r.top3)}
+    <div class="imgs">
+      <figure><img src="${urlOriginal}" alt="foto enviada"><figcaption>Foto enviada</figcaption></figure>
+      <figure><img src="${r.mapa_atencao}" alt="mapa de atenção"><figcaption>Onde a rede “olhou” (CAM)</figcaption></figure>
+    </div>
+    <div style="margin-top:16px;border-top:1px solid var(--linha);padding-top:12px" id="fb">
+      <b>A identificação está correta?</b>
+      <div class="linha-botoes">
+        <button class="botao" onclick="feedback(${r.id}, true)">👍 Sim</button>
+        <select id="fb-especie" style="width:auto;flex:1;min-width:160px"><option value="">Não — qual é a espécie?</option>${opcoes}</select>
+        <button class="botao perigo" onclick="feedback(${r.id}, false)">Corrigir</button>
+      </div>
+    </div>
+    <p class="nota">Modelo ${esc(r.versao_modelo)} · ${r.tempo_ms} ms · a confiança é a saída calibrada da rede neural.</p>
+  </div>
+  ${e ? `<div class="cartao" style="margin-top:16px">${htmlFicha(e)}</div>` : ""}`;
+}
+
+async function feedback(id, correto) {
+  const especie = $("#fb-especie")?.value || null;
+  if (!correto && !especie) { alert("Escolha a espécie correta na lista."); return; }
+  try {
+    await api(`/api/historico/${id}/feedback`, {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({correto, especie_correta: correto ? null : especie})});
+    $("#fb").innerHTML = `<div class="alerta info">Obrigado! O retorno ajuda a medir a acurácia em campo e a melhorar o modelo.</div>`;
+  } catch (e) { alert(e.message); }
+}
+
+// ---------- espécies
+async function carregarEspecies() {
+  if (!DADOS_ESPECIES) DADOS_ESPECIES = await api("/api/especies");
+  ESPECIES = DADOS_ESPECIES.especies;
+  $("#aviso-especies").textContent = DADOS_ESPECIES.aviso;
+  renderEspecies();
+}
+function renderEspecies() {
+  const q = semAcento($("#busca").value.trim());
+  const lista = ESPECIES.filter(s => {
+    if (FILTRO === "modelo" && !s.contemplada_pelo_modelo) return false;
+    if (FILTRO === "receitas" && !s.tem_receitas) return false;
+    if (FILTRO === "defeso" && !s.em_defeso) return false;
+    if (FILTRO === "parintins" && !s.perto_de_parintins) return false;
+    return !q || [s.nome_popular, s.nome_cientifico, s.familia, ...(s.outros_nomes || [])].some(t => semAcento(t).includes(q));
+  }).sort((a, b) => (b.dossie_curado - a.dossie_curado) || a.nome_popular.localeCompare(b.nome_popular));
+  $("#contagem-especies").textContent = `${lista.length} de ${ESPECIES.length} espécies`;
+  $("#lista-especies").innerHTML = lista.map(s => `<div class="cartao" onclick="abrirEspecie('${s.id}')">
+    ${s.tem_foto ? `<img class="mini" src="/api/especies/${s.id}/foto" alt="" loading="lazy">` : `<div class="mini" style="display:grid;place-items:center;font-size:24px">🐟</div>`}
+    <h3>${esc(s.nome_popular)}</h3><div class="cient">${esc(s.nome_cientifico)}</div>
+    <div class="chips" style="margin-top:8px;clear:both"><span class="chip">${esc(s.familia)}</span>
+    ${s.em_defeso ? `<span class="chip vermelho">em defeso</span>` : ""}
+    ${s.tem_receitas ? `<span class="chip" style="background:#fdf3dc;color:#6b4a07">receitas</span>` : ""}
+    ${s.contemplada_pelo_modelo ? "" : `<span class="chip cinza">fora do modelo</span>`}</div></div>`).join("");
+}
+$("#busca").addEventListener("input", renderEspecies);
+document.querySelectorAll("#filtros .chip").forEach(c => c.onclick = () => {
+  FILTRO = c.dataset.f;
+  document.querySelectorAll("#filtros .chip").forEach(x => x.classList.toggle("ativo", x === c));
+  renderEspecies();
+});
+function abrirModal(html) {
+  $("#modal-conteudo").innerHTML = `<div style="text-align:right"><button class="botao sec" onclick="$('#modal').style.display='none'">Fechar</button></div>${html}`;
+  $("#modal").style.display = "flex";
+}
+async function abrirEspecie(id) {
+  const e = await api(`/api/especies/${id}`);
+  abrirModal(`<h2 class="nome" style="margin:0">${esc(e.nome_popular)}</h2><div class="cient">${esc(e.nome_cientifico)}</div>
+    ${(e.alertas||[]).map(a => `<div class="alerta ${a.nivel}">${esc(a.texto)}</div>`).join("")}${htmlFicha(e, true)}`);
+  setTimeout(() => desenharMapa(e), 50);
+}
+function mesesDefeso(d) {
+  if (!d) return [];
+  const ini = +d.inicio.slice(0, 2) - 1, fim = +d.fim.slice(0, 2) - 1, out = [];
+  for (let m = ini; ; m = (m + 1) % 12) { out.push(m); if (m === fim || out.length > 12) break; }
+  return out;
+}
+async function abrirCalendario() {
+  await carregarEspecies();
+  const mes = new Date().getMonth(), M = "JFMAMJJASOND".split("");
+  const linhas = ESPECIES.filter(s => s.defeso).map(s => { const ms = mesesDefeso(s.defeso);
+    return `<tr><td class="cnome" onclick="abrirEspecie('${s.id}')">${esc(s.nome_popular)}</td>${M.map((_, i) => `<td class="${i === mes ? "agora" : ""}"><i class="${ms.includes(i) ? "on" : ""}"></i></td>`).join("")}</tr>`; }).join("");
+  abrirModal(`<h2>Calendário do defeso</h2><p class="muted">Meses de defeso cadastrados para o Amazonas (confirme a norma vigente). Em destaque, o mês atual.</p>
+    <table class="cal"><tr><th></th>${M.map((m, i) => `<th class="${i === mes ? "agora" : ""}">${m}</th>`).join("")}</tr>${linhas}</table>`);
+}
+async function abrirDicas() {
+  await carregarEspecies();
+  const d = DADOS_ESPECIES.culinaria_geral || {};
+  abrirModal(`<h2>Dicas de preparo</h2><ul>${(d.dicas || []).map(x => `<li style="margin:6px 0">${esc(x)}</li>`).join("")}</ul>
+    ${d.aviso ? `<div class="alerta medio">${esc(d.aviso)}</div>` : ""}`);
+}
+$("#modal").onclick = ev => { if (ev.target.id === "modal") $("#modal").style.display = "none"; };
+
+// ---------- histórico
+async function carregarHistorico() {
+  const [h, s] = await Promise.all([api("/api/historico?limite=100"), api("/api/estatisticas")]);
+  $("#numeros").innerHTML = `
+    <div class="cartao"><b>${s.total}</b><span>identificações</span></div>
+    <div class="cartao"><b>${s.por_decisao.identificado || 0}</b><span>com boa confiança</span></div>
+    <div class="cartao"><b>${s.feedback.avaliadas}</b><span>avaliadas pelos usuários</span></div>
+    <div class="cartao"><b>${pct(s.feedback.acuracia_em_campo)}</b><span>acurácia em campo</span></div>`;
+  $("#lista-historico").innerHTML = h.itens.length ? h.itens.map(r => `<div class="cartao">
+    <img src="${r.miniatura_url}" alt="" loading="lazy">
+    <div><b>${esc(r.nome_popular || "Não reconhecido")}</b> <span class="selo ${r.decisao}">${ROTULO[r.decisao]}</span>
+      <div class="muted">${new Date(r.criado_em).toLocaleString("pt-BR")} · confiança ${pct(r.confianca)}${r.local ? " · " + esc(r.local) : ""}</div>
+      <div class="muted">${r.feedback_correto === true ? "✔ confirmado pelo usuário" : r.feedback_correto === false ? "✖ corrigido para " + esc(r.especie_correta === "outra" ? "outra espécie" : (ESPECIES.find(e => e.id === r.especie_correta)?.nome_popular || r.especie_correta)) : ""}</div></div>
+    <button class="botao perigo" onclick="apagar(${r.id})" title="Apagar">✕</button></div>`).join("") : `<div class="cartao vazio">Nenhuma identificação ainda.</div>`;
+}
+async function apagar(id) { if (confirm("Apagar este registro?")) { await api(`/api/historico/${id}`, {method:"DELETE"}); carregarHistorico(); } }
+
+// ---------- modelo
+async function carregarModelo() {
+  const m = await api("/api/modelo");
+  if (!m.carregado) { $("#info-modelo").innerHTML = `<div class="cartao"><div class="alerta alto">${esc(m.erro)}</div></div>`; return; }
+  const met = m.metricas, g = met?.geral, c = m.config;
+  let h = `<div class="cartao"><h2>Como funciona</h2>
+    <p>Rede neural convolucional <b>${esc(c.arquitetura)}</b> pré-treinada no ImageNet e ajustada (transferência de aprendizado) para ${c.classes.length} espécies.
+    A confiança é calibrada por <i>Temperature Scaling</i> (T = ${c.temperatura.toFixed(2)}). Para evitar respostas indevidamente confiantes,
+    a foto só é dada como <b>identificada</b> se a confiança for ≥ ${pct(c.limiares.confianca)} <b>e</b> a similaridade com o "centro" da espécie no espaço de características for ≥ ${c.limiares.similaridade.toFixed(2)}.</p>
+    <div class="chips">${m.especies_contempladas.map(e => `<span class="chip">${esc(e.nome_popular)}</span>`).join("")}</div></div>`;
+  if (g) {
+    h += `<div class="numeros" style="margin:0">
+      <div class="cartao"><b>${pct(g.acuracia)}</b><span>acurácia (teste)</span></div>
+      <div class="cartao"><b>${pct(g.f1_macro)}</b><span>F1-score macro</span></div>
+      <div class="cartao"><b>${pct(g.precisao_macro)}</b><span>precisão macro</span></div>
+      <div class="cartao"><b>${pct(g.recall_macro)}</b><span>recall macro</span></div>
+      <div class="cartao"><b>${pct(g.acuracia_top3)}</b><span>acurácia top-3</span></div>
+      ${g.acuracia_genero != null ? `<div class="cartao"><b>${pct(g.acuracia_genero)}</b><span>acerto do gênero</span></div>` : ""}
+      ${met.fora_do_escopo ? `<div class="cartao"><b>${met.fora_do_escopo.auroc["Combinado (MSP + similaridade)"].toFixed(3).replace(".", ",")}</b><span>AUROC fora do escopo</span></div>` : ""}</div>
+    <div class="cartao"><h3>Por espécie (teste)</h3><table><tr><th>Espécie</th><th>Precisão</th><th>Recall</th><th>F1</th><th>Nº</th></tr>
+      ${Object.entries(met.por_classe).map(([n, v]) => `<tr><td>${esc(n)}</td><td>${pct(v.precisao)}</td><td>${pct(v.recall)}</td><td>${pct(v.f1)}</td><td>${v.suporte}</td></tr>`).join("")}</table>
+      <p class="muted">Base: ${Object.entries(met.n_imagens).map(([k, v]) => `${k} ${v}`).join(" · ")} · treinado em ${esc(met.data)}</p></div>`;
+    if (met.comparativo?.length > 1) h += `<div class="cartao"><h3>Comparação de arquiteturas</h3><table><tr><th>Arquitetura</th><th>Parâmetros</th><th>F1 val</th><th>F1 teste</th><th>CPU (ms)</th></tr>
+      ${met.comparativo.map(l => `<tr><td>${esc(l.arquitetura)}</td><td>${(l.parametros/1e6).toFixed(1)} M</td><td>${pct(l.f1_macro_val)}</td><td>${pct(l.f1_macro_teste)}</td><td>${l.latencia_cpu_ms.toFixed(0)}</td></tr>`).join("")}</table></div>`;
+  }
+  if (m.figuras.length) h += `<div class="cartao"><h3>Figuras do treino</h3><div class="figs">${m.figuras.map(f => `<figure style="margin:0"><img src="${f.url}" alt="${esc(f.nome)}" loading="lazy"><figcaption>${esc(f.nome)}</figcaption></figure>`).join("")}</div></div>`;
+  $("#info-modelo").innerHTML = h;
+}
+</script>
+</body>
+</html>

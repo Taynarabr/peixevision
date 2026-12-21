@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PeixeVision</title>
+  <meta name="description" content="Identificação de peixes amazônicos com inteligência artificial, com dossiê e regras de pesca.">
+  <meta name="theme-color" content="#0b5e7a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    :root {
+      --fundo: #f4f8fa; --cartao: #ffffff; --texto: #13232b; --suave: #5b7480; --linha: #d8e4ea;
+      --primaria: #0b5e7a; --primaria-clara: #e3f1f6; --ok: #1d7a4d; --ok-clara: #e2f5ec;
+      --alerta: #a35d00; --alerta-clara: #fff3dc; --erro: #a4262c; --erro-clara: #fbe4e5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --fundo: #0e1a20; --cartao: #16262e; --texto: #e6f0f4; --suave: #94a9b3; --linha: #27404b;
+        --primaria: #5fb8d6; --primaria-clara: #173440; --ok: #5cc48c; --ok-clara: #193a2a;
+        --alerta: #f0b25a; --alerta-clara: #3a2d14; --erro: #ff8a8f; --erro-clara: #3d1d20;
+      }
+    }
+    :root[data-theme="dark"] {
+      --fundo: #0e1a20; --cartao: #16262e; --texto: #e6f0f4; --suave: #94a9b3; --linha: #27404b;
+      --primaria: #5fb8d6; --primaria-clara: #173440; --ok: #5cc48c; --ok-clara: #193a2a;
+      --alerta: #f0b25a; --alerta-clara: #3a2d14; --erro: #ff8a8f; --erro-clara: #3d1d20;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    header { background: var(--primaria); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 5; }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 2px 0 0; font-size: 13px; opacity: .9; }
+    nav { display: flex; gap: 4px; background: var(--cartao); border-bottom: 1px solid var(--linha); position: sticky; top: 72px; z-index: 4; overflow-x: auto; }
+    nav button { flex: 1 0 auto; border: 0; background: none; padding: 12px 10px; color: var(--suave); font: inherit; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; }
+    nav button[aria-selected="true"] { color: var(--primaria); border-bottom-color: var(--primaria); }
+    main { max-width: 760px; margin: 0 auto; padding: 16px; }
+    section[hidden] { display: none; }
+    .cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .status { font-size: 14px; color: var(--suave); margin: 0 0 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primaria); color: #fff; border: 0; border-radius: 12px; padding: 14px 18px; font: inherit; font-weight: 700; cursor: pointer; width: 100%; }
+    .btn[disabled] { opacity: .5; cursor: not-allowed; }
+    .btn.secundario { background: var(--primaria-clara); color: var(--primaria); }
+    .vazio { text-align: center; color: var(--suave); padding: 28px 12px; }
+    .badge { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .b-identificado { background: var(--ok-clara); color: var(--ok); }
+    .b-incerto, .b-genero { background: var(--alerta-clara); color: var(--alerta); }
+    .b-fora { background: var(--erro-clara); color: var(--erro); }
+    .resultado { display: grid; gap: 14px; }
+    @media (min-width: 560px) { .resultado { grid-template-columns: 1fr 1fr; } }
+    .cam { width: 100%; border-radius: 12px; background: #000; display: block; }
+    .barra { margin: 8px 0; }
+    .barra .topo { display: flex; justify-content: space-between; font-size: 14px; gap: 8px; }
+    .barra .trilho { height: 8px; background: var(--linha); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .barra .preench { height: 100%; background: var(--primaria); border-radius: 999px; }
+    .criterios { font-size: 13px; color: var(--suave); }
+    .alerta { border-radius: 10px; padding: 10px 12px; margin: 8px 0; font-size: 14px; }
+    .alerta.alto { background: var(--erro-clara); color: var(--erro); }
+    .alerta.medio { background: var(--alerta-clara); color: var(--alerta); }
+    .alerta.info { background: var(--primaria-clara); color: var(--primaria); }
+    input[type="search"] { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--linha); background: var(--cartao); color: var(--texto); font: inherit; margin-bottom: 12px; }
+    .lista { list-style: none; padding: 0; margin: 0; }
+    .lista li { border-bottom: 1px solid var(--linha); }
+    .lista button { width: 100%; text-align: left; background: none; border: 0; padding: 12px 4px; color: var(--texto); font: inherit; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .lista small { display: block; color: var(--suave); font-style: italic; }
+    dialog { width: min(720px, calc(100vw - 24px)); max-height: 90vh; border: 0; border-radius: 16px; padding: 0; background: var(--cartao); color: var(--texto); }
+    dialog::backdrop { background: rgba(0,0,0,.5); }
+    .dossie { padding: 18px; }
+    .dossie header { position: static; background: none; color: var(--texto); padding: 0; }
+    .dossie header h2 { margin: 0; font-size: 22px; }
+    .dossie header p { color: var(--suave); }
+    .dossie h3 { font-size: 15px; margin: 18px 0 6px; color: var(--primaria); text-transform: uppercase; letter-spacing: .03em; }
+    .dossie p, .dossie li { font-size: 15px; }
+    .dossie ul, .dossie ol { padding-left: 20px; margin: 6px 0; }
+    .fechar { float: right; background: none; border: 0; font-size: 26px; color: var(--suave); cursor: pointer; line-height: 1; }
+    .foto-ref { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; margin: 10px 0 4px; }
+    .credito { font-size: 12px; color: var(--suave); }
+    .receita { border: 1px solid var(--linha); border-radius: 12px; padding: 12px; margin: 10px 0; }
+    .historico li { padding: 10px 0; border-bottom: 1px solid var(--linha); font-size: 14px; }
+    footer { color: var(--suave); font-size: 12px; text-align: center; padding: 18px 16px 30px; }
+    #instalar[hidden], #dica-ios[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🐟 PeixeVision</h1>
+    <p>Identificação de peixes amazônicos · funciona sem internet depois de instalado</p>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" data-aba="identificar" aria-selected="true">Identificar</button>
+    <button role="tab" data-aba="especies" aria-selected="false">Espécies</button>
+    <button role="tab" data-aba="historico" aria-selected="false">Histórico</button>
+    <button role="tab" data-aba="sobre" aria-selected="false">Sobre</button>
+  </nav>
+
+  <main>
+    <section id="aba-identificar">
+      <div class="cartao">
+        <p id="status" class="status">Carregando o modelo…</p>
+        <label class="btn" id="rotulo-foto" for="entrada-foto" aria-disabled="true" style="opacity:.5;pointer-events:none">📷 Tirar foto ou escolher da galeria</label>
+        <input id="entrada-foto" type="file" accept="image/*" capture="environment" hidden disabled>
+        <p class="status" style="margin-top:10px">Dica: peixe inteiro, de lado, bem iluminado, em fundo liso.</p>
+      </div>
+      <div id="resultado-area"></div>
+    </section>
+
+    <section id="aba-especies" hidden>
+      <div class="cartao">
+        <input id="busca" type="search" placeholder="Buscar por nome popular ou científico">
+        <ul id="lista-especies" class="lista"></ul>
+      </div>
+    </section>
+
+    <section id="aba-historico" hidden>
+      <div class="cartao">
+        <p class="status">Guardado apenas neste navegador.</p>
+        <ul id="lista-historico" class="lista historico"></ul>
+        <button id="limpar-historico" class="btn secundario" style="margin-top:12px">Limpar histórico</button>
+      </div>
+    </section>
+
+    <section id="aba-sobre" hidden>
+      <div class="cartao">
+        <h3>Sobre o modelo</h3>
+        <p id="info-modelo" class="status"></p>
+        <button id="instalar" class="btn" hidden>📲 Instalar o PeixeVision no celular</button>
+        <p id="dica-ios" class="status" hidden>No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”.</p>
+      </div>
+      <div class="cartao">
+        <h3>Fontes e aviso</h3>
+        <p id="aviso" class="status"></p>
+        <ul id="fontes" class="status"></ul>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="modal-ficha"><div id="conteudo-ficha" class="dossie"></div></dialog>
+
+  <footer>PeixeVision · projeto final de IA · IFAM Campus Parintins</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Publica a pasta web/ (o site instalável do PeixeVision).
+[build]
+  publish = "web"
+
+# O service worker não pode ficar guardado em cache do CDN: assim as atualizações chegam.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

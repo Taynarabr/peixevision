@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+# imagens baixadas (são reproduzíveis com treinamento/baixar_dataset.py)
+dados/imagens/
+treinamento/saida/
+# dados gerados pelo uso do app
+backend/dados_app/
+# app
+app/node_modules/
+app/.expo/
+app/dist/
+.DS_Store
+dados/catalogo.json
+dados/dossies.json
+dados/fotos_ref/
+dados/amazonfish_especies.txt
+backend/modelo/*.onnx
+backend/modelo/*.json
+backend/modelo/*.npy
+backend/modelo/fotos_ref/
+app/assets/modelo/*.onnx
+app/assets/modelo/*.json
+web/modelo/
+*.zip

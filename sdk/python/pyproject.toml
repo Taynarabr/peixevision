@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "peixevision"
+version = "2.0.0"
+description = "SDK para identificar espécies de peixes amazônicos por foto, offline (ONNX Runtime)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Taynara Batista Ribeiro" }]
+dependencies = ["onnxruntime>=1.17", "numpy>=1.24", "pillow>=10.0"]
+
+[project.scripts]
+peixevision = "peixevision.cli:main"
+
+[tool.setuptools]
+packages = ["peixevision"]
+
+[tool.setuptools.package-data]
+peixevision = ["dados/*.json"]

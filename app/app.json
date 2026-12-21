@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "PeixeVision",
+    "slug": "peixevision",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "O PeixeVision usa a câmera para fotografar o peixe e identificar a espécie.",
+        "NSPhotoLibraryUsageDescription": "O PeixeVision acessa a galeria para você escolher a foto do peixe.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      },
+      "bundleIdentifier": "br.edu.ifam.peixevision"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0d3b3a",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "package": "br.edu.ifam.peixevision"
+    },
+    "plugins": [
+      "onnxruntime-react-native",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "O PeixeVision usa a câmera para fotografar o peixe e identificar a espécie.",
+          "photosPermission": "O PeixeVision acessa a galeria para você escolher a foto do peixe."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
